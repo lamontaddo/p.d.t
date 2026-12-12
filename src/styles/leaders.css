@@ -1,0 +1,526 @@
+
+/* ========================================
+   LEADERSHIP PAGE
+======================================== */
+
+.leaders-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 30px 30px;
+  }
+  
+  .leaders-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 48px;
+    border-radius: var(--radius-lg);
+  }
+  
+  /* ========================================
+     PAGE HEADING
+  ======================================== */
+  
+  .leaders-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .leaders-heading h1 {
+    margin: 18px 0;
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 500;
+    letter-spacing: -0.055em;
+    line-height: 1.1;
+  }
+  
+  .leaders-heading p {
+    max-width: 520px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  
+  /* ========================================
+     CINEMATIC LEADERSHIP VIDEO
+  ======================================== */
+  
+  .leaders-video-wrapper {
+    position: relative;
+    isolation: isolate;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 100%;
+    height: clamp(380px, 50vw, 540px);
+  
+    overflow: hidden;
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+  
+    background: #080a10;
+  
+    box-shadow:
+      0 20px 60px rgba(0, 0, 0, 0.25),
+      0 0 50px rgba(145, 129, 181, 0.08);
+  }
+  
+  /* ========================================
+     BLURRED AMBIENT VIDEO LAYER
+  ======================================== */
+  
+  .leaders-video-ambient {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  
+    display: block;
+  
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  
+    object-fit: cover;
+    object-position: center;
+  
+    filter: blur(45px) saturate(1.3) brightness(0.85);
+    transform: scale(1.2);
+  
+    opacity: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  
+  /* ========================================
+     CINEMATIC OVERLAY
+  ======================================== */
+  
+  .leaders-video-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  
+    background: radial-gradient(
+      ellipse at center,
+      transparent 25%,
+      rgba(8, 10, 16, 0.15) 65%,
+      rgba(8, 10, 16, 0.4) 100%
+    );
+  
+    pointer-events: none;
+  }
+  
+  /* ========================================
+     SHARP FOREGROUND VIDEO
+  ======================================== */
+  
+  .leaders-video {
+    position: relative;
+    z-index: 2;
+  
+    display: block;
+    flex-shrink: 0;
+  
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+  
+    aspect-ratio: auto 9 / 16;
+  
+    object-fit: contain;
+    object-position: center;
+  
+    background: transparent;
+  
+    box-shadow:
+      -20px 0 60px rgba(0, 0, 0, 0.12),
+      20px 0 60px rgba(0, 0, 0, 0.12);
+  }
+  
+  /* Fullscreen playback */
+  
+  .leaders-video:fullscreen {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    background: #000;
+    box-shadow: none;
+  }
+  
+  .leaders-video:-webkit-full-screen {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    background: #000;
+    box-shadow: none;
+  }
+  
+  /* ========================================
+     CONTEXTUAL GUIDE
+  ======================================== */
+  
+  .leaders-guide-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-top: 10px;
+    text-align: center;
+  }
+  
+  .leaders-guide-heading > svg {
+    color: var(--champagne);
+  }
+  
+  .leaders-guide-heading h2 {
+    color: var(--ivory);
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+  }
+  
+  .leaders-guide-heading p {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  
+  /* ========================================
+     LEADERSHIP OPTIONS
+  ======================================== */
+  
+  .leaders-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  
+  .leader-option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  
+    width: 100%;
+    min-height: 105px;
+    padding: 20px;
+  
+    border-radius: 20px;
+    text-align: left;
+    color: var(--ivory);
+  
+    transition:
+      background 250ms ease,
+      border-color 250ms ease,
+      box-shadow 250ms ease;
+  }
+  
+  .leader-option:hover,
+  .leader-option--active {
+    background: rgba(216, 197, 166, 0.1);
+    border-color: rgba(216, 197, 166, 0.4);
+  
+    box-shadow: 0 8px 30px rgba(216, 197, 166, 0.06);
+  }
+  
+  .leader-option-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  
+    width: 52px;
+    height: 52px;
+  
+    color: var(--champagne);
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    background: rgba(216, 197, 166, 0.05);
+  
+    transition:
+      background 250ms ease,
+      border-color 250ms ease;
+  }
+  
+  .leader-option:hover .leader-option-icon,
+  .leader-option--active .leader-option-icon {
+    background: rgba(216, 197, 166, 0.12);
+    border-color: rgba(216, 197, 166, 0.3);
+  }
+  
+  .leader-option-text {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .leader-option-text h3 {
+    margin-bottom: 7px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  
+  .leader-option-text p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  
+  .leader-option-arrow {
+    flex-shrink: 0;
+    color: var(--champagne);
+    opacity: 0.7;
+  
+    transition:
+      transform 250ms ease,
+      opacity 250ms ease;
+  }
+  
+  .leader-option:hover .leader-option-arrow {
+    transform: translate(3px, -3px);
+    opacity: 1;
+  }
+  
+  /* ========================================
+     EXPANDABLE LEADERSHIP CONTENT
+  ======================================== */
+  
+  .leader-detail {
+    position: relative;
+    padding: 40px;
+    border-radius: 24px;
+    background: rgba(12, 16, 27, 0.65);
+  }
+  
+  .leader-detail h2 {
+    margin: 20px 0;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  
+  .leader-detail p {
+    max-width: 750px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    white-space: pre-line;
+  }
+  
+  .leader-detail-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+  
+    display: grid;
+    place-items: center;
+  
+    width: 40px;
+    height: 40px;
+  
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    background: var(--glass-background);
+    color: var(--ivory);
+  
+    transition:
+      background 250ms ease,
+      border-color 250ms ease;
+  }
+  
+  .leader-detail-close:hover {
+    background: var(--glass-hover);
+    border-color: var(--champagne);
+  }
+  
+  /* ========================================
+     FOOTER
+  ======================================== */
+  
+  .leaders-footer {
+    padding: 32px 0 10px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 0.25em;
+  }
+  
+  /* ========================================
+     TABLET
+  ======================================== */
+  
+  @media (max-width: 900px) {
+    .leaders-page {
+      padding: 36px 24px 24px;
+    }
+  
+    .leaders-panel {
+      padding: 32px;
+    }
+  
+    .leaders-video-wrapper {
+      height: clamp(360px, 60vw, 500px);
+    }
+  
+    .leaders-video-ambient {
+      filter: blur(35px) saturate(1.25) brightness(0.8);
+    }
+  
+    .leader-option {
+      padding: 16px;
+      gap: 12px;
+    }
+  }
+  
+  /* ========================================
+     MOBILE
+  ======================================== */
+  
+  @media (max-width: 600px) {
+    .leaders-page {
+      padding: 28px 14px 20px;
+    }
+  
+    .leaders-panel {
+      padding: 24px 16px;
+      gap: 24px;
+      border-radius: 24px;
+    }
+  
+    .leaders-heading h1 {
+      font-size: 42px;
+    }
+  
+    .leaders-heading p {
+      font-size: 13px;
+    }
+  
+    /* Mobile video container */
+  
+    .leaders-video-wrapper {
+      height: min(65svh, 580px);
+      border-radius: 16px;
+    }
+  
+    /* Mobile ambient video */
+  
+    .leaders-video-ambient {
+      filter: blur(25px) saturate(1.15) brightness(0.75);
+      transform: scale(1.2);
+    }
+  
+    /* Mobile foreground video */
+  
+    .leaders-video {
+      width: auto;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+  
+      aspect-ratio: auto 9 / 16;
+  
+      object-fit: contain;
+      object-position: center;
+  
+      box-shadow: none;
+    }
+  
+    .leaders-video-overlay {
+      background: radial-gradient(
+        ellipse at center,
+        transparent 40%,
+        rgba(8, 10, 16, 0.25) 100%
+      );
+    }
+  
+    /* Leadership options */
+  
+    .leaders-options {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  
+    .leader-option {
+      min-height: 90px;
+      padding: 14px;
+      border-radius: 16px;
+    }
+  
+    .leader-option-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+    }
+  
+    .leader-option-text h3 {
+      font-size: 14px;
+    }
+  
+    .leader-option-text p {
+      font-size: 12px;
+    }
+  
+    /* Expanded content */
+  
+    .leader-detail {
+      padding: 48px 22px 28px;
+      border-radius: 20px;
+    }
+  
+    .leader-detail p {
+      font-size: 14px;
+    }
+  }
+  
+  /* ========================================
+     SMALL MOBILE DEVICES
+  ======================================== */
+  
+  @media (max-width: 380px) {
+    .leaders-page {
+      padding-inline: 10px;
+    }
+  
+    .leaders-panel {
+      padding-inline: 12px;
+    }
+  
+    .leaders-heading h1 {
+      font-size: 36px;
+    }
+  
+    .leader-option {
+      gap: 10px;
+      padding: 12px;
+    }
+  
+    .leader-option-icon {
+      width: 38px;
+      height: 38px;
+    }
+  }
+  
+  /* ========================================
+     REDUCED MOTION
+  ======================================== */
+  
+  @media (prefers-reduced-motion: reduce) {
+    .leader-option,
+    .leader-option-icon,
+    .leader-option-arrow,
+    .leader-detail-close {
+      transition: none;
+    }
+  
+    .leader-option:hover .leader-option-arrow {
+      transform: none;
+    }
+  }
+  
