@@ -1,0 +1,1279 @@
+/* =========================================
+   CONTACT ADMINISTRATION
+========================================= */
+
+.contact-admin-page {
+    width: min(1240px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 36px 0 50px;
+    color: #f5f3ef;
+    --ca-gold: #d8c5a6;
+    --ca-muted: #a9afbf;
+    --ca-border: rgba(255, 255, 255, 0.12);
+    --ca-panel: rgba(27, 34, 53, 0.76);
+  }
+  
+  .contact-admin-page *,
+  .contact-admin-page *::before,
+  .contact-admin-page *::after {
+    box-sizing: border-box;
+  }
+  
+  .contact-admin-page button,
+  .contact-admin-page input,
+  .contact-admin-page select,
+  .contact-admin-page textarea {
+    font: inherit;
+  }
+  
+  .contact-admin-page button {
+    cursor: pointer;
+  }
+  
+  .contact-admin-page button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  
+  .contact-admin-page svg {
+    flex-shrink: 0;
+  }
+  
+  /* BACK NAVIGATION */
+  
+  .contact-admin-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 28px;
+    color: var(--ca-muted);
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+  
+  .contact-admin-back:hover {
+    color: var(--ca-gold);
+  }
+  
+  /* PAGE HEADER */
+  
+  .contact-admin-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+  
+  .contact-admin-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ca-gold);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+  }
+  
+  .contact-admin-header h1 {
+    margin: 14px 0 10px;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+  }
+  
+  .contact-admin-header p {
+    max-width: 650px;
+    margin: 0;
+    color: var(--ca-muted);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+  
+  /* SHARED BUTTONS */
+  
+  .contact-admin-refresh,
+  .contact-admin-action,
+  .contact-admin-reply-button,
+  .contact-admin-save-notes,
+  .contact-admin-delete-button,
+  .contact-admin-confirm-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 1px solid var(--ca-border);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #e5e6ec;
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .contact-admin-refresh {
+    flex-shrink: 0;
+    min-height: 46px;
+    color: var(--ca-gold);
+  }
+  
+  .contact-admin-refresh:hover:not(:disabled),
+  .contact-admin-action:hover:not(:disabled) {
+    border-color: rgba(216, 197, 166, 0.35);
+    background: rgba(216, 197, 166, 0.08);
+  }
+  
+  .contact-admin-action.is-active {
+    border-color: rgba(145, 129, 181, 0.45);
+    background: rgba(145, 129, 181, 0.12);
+    color: #cfc3e8;
+  }
+  
+  /* STATISTICS */
+  
+  .contact-admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  
+  .contact-admin-stat {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    min-height: 112px;
+    padding: 20px;
+    border: 1px solid var(--ca-border);
+    border-radius: 18px;
+    background: var(--ca-panel);
+    color: #f5f3ef;
+    text-align: left;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: all 0.2s ease;
+  }
+  
+  .contact-admin-stat:hover {
+    transform: translateY(-3px);
+    border-color: rgba(216, 197, 166, 0.3);
+  }
+  
+  .contact-admin-stat.is-active {
+    border-color: rgba(216, 197, 166, 0.45);
+    background: rgba(216, 197, 166, 0.07);
+  }
+  
+  .contact-admin-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(216, 197, 166, 0.1);
+    color: var(--ca-gold);
+  }
+  
+  .contact-admin-stat--new .contact-admin-stat-icon {
+    background: rgba(230, 193, 132, 0.1);
+    color: #e6c184;
+  }
+  
+  .contact-admin-stat--reviewed .contact-admin-stat-icon {
+    background: rgba(161, 188, 229, 0.1);
+    color: #a1bce5;
+  }
+  
+  .contact-admin-stat--responded .contact-admin-stat-icon {
+    background: rgba(166, 207, 179, 0.1);
+    color: #a6cfb3;
+  }
+  
+  .contact-admin-stat > div:last-child {
+    min-width: 0;
+  }
+  
+  .contact-admin-stat span {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--ca-muted);
+    font-size: 0.76rem;
+  }
+  
+  .contact-admin-stat strong {
+    display: block;
+    font-size: 1.9rem;
+    font-weight: 500;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  /* FILTERS */
+  
+  .contact-admin-filters {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding: 20px;
+    border: 1px solid var(--ca-border);
+    border-radius: 18px;
+    background: var(--ca-panel);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  .contact-admin-search {
+    display: flex;
+    flex: 1 1 260px;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: 46px;
+    padding: 0 14px;
+    border: 1px solid var(--ca-border);
+    border-radius: 10px;
+    background: rgba(8, 12, 21, 0.45);
+    color: var(--ca-muted);
+  }
+  
+  .contact-admin-search:focus-within {
+    border-color: var(--ca-gold);
+  }
+  
+  .contact-admin-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: #f5f3ef;
+    font-size: 0.85rem;
+  }
+  
+  .contact-admin-search input::placeholder {
+    color: #858c9f;
+  }
+  
+  .contact-admin-search input::-webkit-search-cancel-button {
+    display: none;
+  }
+  
+  .contact-admin-search button {
+    display: flex;
+    padding: 4px;
+    border: 0;
+    background: transparent;
+    color: var(--ca-muted);
+  }
+  
+  .contact-admin-filter-select {
+    display: flex;
+    flex: 1 1 150px;
+    flex-direction: column;
+    gap: 7px;
+    max-width: 220px;
+  }
+  
+  .contact-admin-filter-select label {
+    color: var(--ca-muted);
+    font-size: 0.72rem;
+  }
+  
+  .contact-admin-filter-select select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid var(--ca-border);
+    border-radius: 10px;
+    outline: none;
+    background: #151a27;
+    color: #f5f3ef;
+    color-scheme: dark;
+    font-size: 0.8rem;
+  }
+  
+  .contact-admin-filter-select select:focus {
+    border-color: var(--ca-gold);
+  }
+  
+  .contact-admin-clear-filters {
+    min-height: 46px;
+    padding: 10px;
+    border: 0;
+    background: transparent;
+    color: var(--ca-gold);
+    font-size: 0.78rem;
+  }
+  
+  .contact-admin-clear-filters:hover {
+    text-decoration: underline;
+  }
+  
+  /* NOTIFICATIONS */
+  
+  .contact-admin-notice,
+  .contact-admin-error {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 15px 18px;
+    border: 1px solid;
+    border-radius: 12px;
+    font-size: 0.83rem;
+    line-height: 1.6;
+  }
+  
+  .contact-admin-notice {
+    border-color: rgba(166, 207, 179, 0.22);
+    background: rgba(166, 207, 179, 0.08);
+    color: #a6cfb3;
+  }
+  
+  .contact-admin-error {
+    border-color: rgba(237, 120, 120, 0.24);
+    background: rgba(237, 120, 120, 0.08);
+    color: #f0b0b0;
+  }
+  
+  .contact-admin-notice span,
+  .contact-admin-error span {
+    flex: 1;
+  }
+  
+  .contact-admin-notice button,
+  .contact-admin-error button {
+    display: flex;
+    margin-left: auto;
+    padding: 4px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+  }
+  
+  /* INBOX */
+  
+  .contact-admin-inbox-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 30px 0 18px;
+  }
+  
+  .contact-admin-inbox-heading > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ca-gold);
+  }
+  
+  .contact-admin-inbox-heading h2 {
+    margin: 0;
+    color: #f5f3ef;
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+  
+  .contact-admin-inbox-heading > span {
+    color: var(--ca-muted);
+    font-size: 0.78rem;
+  }
+  
+  .contact-admin-message-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .contact-admin-loading-inline {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 0;
+    color: var(--ca-muted);
+    font-size: 0.78rem;
+  }
+  
+  /* MESSAGE CARDS */
+  
+  .contact-admin-message {
+    min-width: 0;
+    padding: 28px;
+    border: 1px solid var(--ca-border);
+    border-left: 3px solid rgba(216, 197, 166, 0.4);
+    border-radius: 20px;
+    background: var(--ca-panel);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+  }
+  
+  .contact-admin-message--new {
+    border-left-color: #e6c184;
+  }
+  
+  .contact-admin-message--reviewed {
+    border-left-color: #a1bce5;
+  }
+  
+  .contact-admin-message--responded {
+    border-left-color: #a6cfb3;
+  }
+  
+  .contact-admin-message-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  
+  .contact-admin-sender {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+  
+  .contact-admin-sender > div:last-child {
+    min-width: 0;
+  }
+  
+  .contact-admin-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    border: 1px solid rgba(216, 197, 166, 0.15);
+    border-radius: 15px;
+    background: rgba(216, 197, 166, 0.08);
+    color: var(--ca-gold);
+  }
+  
+  .contact-admin-sender h3 {
+    margin: 0 0 7px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  
+  .contact-admin-message-date {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ca-muted);
+    font-size: 0.73rem;
+    line-height: 1.5;
+  }
+  
+  /* STATUS AND CATEGORY BADGES */
+  
+  .contact-admin-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  
+  .contact-admin-status,
+  .contact-admin-category {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    border: 1px solid var(--ca-border);
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 500;
+  }
+  
+  .contact-admin-status--new {
+    border-color: rgba(230, 193, 132, 0.25);
+    background: rgba(230, 193, 132, 0.1);
+    color: #e6c184;
+  }
+  
+  .contact-admin-status--reviewed {
+    border-color: rgba(161, 188, 229, 0.25);
+    background: rgba(161, 188, 229, 0.1);
+    color: #a1bce5;
+  }
+  
+  .contact-admin-status--responded {
+    border-color: rgba(166, 207, 179, 0.25);
+    background: rgba(166, 207, 179, 0.1);
+    color: #a6cfb3;
+  }
+  
+  .contact-admin-category {
+    background: rgba(255, 255, 255, 0.04);
+    color: #c8cbd5;
+  }
+  
+  /* CONTACT DETAILS */
+  
+  .contact-admin-contact-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-bottom: 22px;
+  }
+  
+  .contact-admin-contact-details a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--ca-gold);
+    font-size: 0.83rem;
+    text-decoration: none;
+  }
+  
+  .contact-admin-contact-details a span {
+    overflow-wrap: anywhere;
+  }
+  
+  .contact-admin-contact-details a:hover {
+    text-decoration: underline;
+  }
+  
+  /* MESSAGE BODY */
+  
+  .contact-admin-message-body {
+    padding: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    background: rgba(8, 12, 21, 0.42);
+  }
+  
+  .contact-admin-label {
+    display: block;
+    color: var(--ca-muted);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+  }
+  
+  .contact-admin-message-body h4 {
+    margin: 9px 0 22px;
+    color: #f5f3ef;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  
+  .contact-admin-message-body p {
+    margin: 10px 0 0;
+    color: #d5d7df;
+    font-size: 0.9rem;
+    line-height: 1.85;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  
+  /* CONSENT */
+  
+  .contact-admin-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 18px 0;
+    color: #a6cfb3;
+    font-size: 0.73rem;
+    line-height: 1.6;
+  }
+  
+  .contact-admin-consent svg {
+    margin-top: 2px;
+  }
+  
+  /* COMMUNICATION ACTIONS */
+  
+  .contact-admin-communication {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+  }
+  
+  .contact-admin-reply-button,
+  .contact-admin-save-notes {
+    border-color: transparent;
+    background: var(--ca-gold);
+    color: #111621;
+  }
+  
+  .contact-admin-reply-button:hover,
+  .contact-admin-save-notes:hover:not(:disabled) {
+    background: #ebdcc3;
+    transform: translateY(-1px);
+  }
+  
+  .contact-admin-notes-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #b5a7d5;
+  }
+  
+  /* PRIVATE NOTES */
+  
+  .contact-admin-notes {
+    margin: 20px 0;
+    padding: 22px;
+    border: 1px solid rgba(145, 129, 181, 0.25);
+    border-radius: 14px;
+    background: rgba(145, 129, 181, 0.06);
+  }
+  
+  .contact-admin-notes-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+    color: #cfc3e8;
+  }
+  
+  .contact-admin-notes-heading strong {
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+  
+  .contact-admin-notes-heading p {
+    margin: 5px 0 0;
+    color: var(--ca-muted);
+    font-size: 0.73rem;
+    line-height: 1.6;
+  }
+  
+  .contact-admin-notes textarea {
+    display: block;
+    width: 100%;
+    min-height: 120px;
+    margin-top: 10px;
+    padding: 14px;
+    border: 1px solid var(--ca-border);
+    border-radius: 10px;
+    outline: none;
+    background: rgba(8, 12, 21, 0.5);
+    color: #f5f3ef;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    resize: vertical;
+  }
+  
+  .contact-admin-notes textarea:focus {
+    border-color: #b5a7d5;
+  }
+  
+  .contact-admin-notes textarea::placeholder {
+    color: #858c9f;
+  }
+  
+  .contact-admin-notes-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  
+  .contact-admin-notes-footer > span {
+    color: var(--ca-muted);
+    font-size: 0.7rem;
+  }
+  
+  .contact-admin-notes-footer > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  /* STATUS WORKFLOW */
+  
+  .contact-admin-message-footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-top: 22px;
+    border-top: 1px solid var(--ca-border);
+  }
+  
+  .contact-admin-workflow {
+    min-width: 0;
+  }
+  
+  .contact-admin-status-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  
+  .contact-admin-status-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 9px 13px;
+    border: 1px solid var(--ca-border);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--ca-muted);
+    font-size: 0.75rem;
+    transition: all 0.2s ease;
+  }
+  
+  .contact-admin-status-button:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.08);
+    color: #f5f3ef;
+  }
+  
+  .contact-admin-status-button.is-current {
+    opacity: 1;
+    cursor: default;
+  }
+  
+  .contact-admin-status-button--new.is-current {
+    border-color: rgba(230, 193, 132, 0.35);
+    background: rgba(230, 193, 132, 0.12);
+    color: #e6c184;
+  }
+  
+  .contact-admin-status-button--reviewed.is-current {
+    border-color: rgba(161, 188, 229, 0.35);
+    background: rgba(161, 188, 229, 0.12);
+    color: #a1bce5;
+  }
+  
+  .contact-admin-status-button--responded.is-current {
+    border-color: rgba(166, 207, 179, 0.35);
+    background: rgba(166, 207, 179, 0.12);
+    color: #a6cfb3;
+  }
+  
+  .contact-admin-delete-button {
+    border-color: rgba(237, 120, 120, 0.18);
+    background: rgba(237, 120, 120, 0.05);
+    color: #f0a0a0;
+  }
+  
+  .contact-admin-delete-button:hover:not(:disabled) {
+    border-color: rgba(237, 120, 120, 0.4);
+    background: rgba(237, 120, 120, 0.12);
+  }
+  
+  .contact-admin-updated {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 18px;
+    color: var(--ca-muted);
+    font-size: 0.68rem;
+  }
+  
+  /* EMPTY AND LOADING STATES */
+  
+  .contact-admin-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    padding: 40px 24px;
+    border: 1px dashed var(--ca-border);
+    border-radius: 20px;
+    background: rgba(27, 34, 53, 0.4);
+    color: var(--ca-gold);
+    text-align: center;
+  }
+  
+  .contact-admin-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 84px;
+    height: 84px;
+    margin-bottom: 12px;
+    border-radius: 24px;
+    background: rgba(216, 197, 166, 0.07);
+  }
+  
+  .contact-admin-empty h3 {
+    margin: 18px 0 8px;
+    color: #f5f3ef;
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+  
+  .contact-admin-empty p {
+    max-width: 400px;
+    margin: 0 0 20px;
+    color: var(--ca-muted);
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+  
+  .contact-admin-spinner {
+    animation: contact-admin-spin 0.85s linear infinite;
+  }
+  
+  @keyframes contact-admin-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  /* PAGINATION */
+  
+  .contact-admin-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 26px;
+    padding: 18px 20px;
+    border: 1px solid var(--ca-border);
+    border-radius: 14px;
+    background: rgba(27, 34, 53, 0.5);
+  }
+  
+  .contact-admin-pagination > span {
+    color: var(--ca-muted);
+    font-size: 0.78rem;
+  }
+  
+  .contact-admin-pagination-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  
+  .contact-admin-pagination-actions span {
+    color: #d5d7df;
+    font-size: 0.78rem;
+  }
+  
+  .contact-admin-pagination-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--ca-border);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ca-gold);
+  }
+  
+  .contact-admin-pagination-actions button:hover:not(:disabled) {
+    background: rgba(216, 197, 166, 0.1);
+  }
+  
+  /* DELETE CONFIRMATION DIALOG */
+  
+  .contact-admin-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(480px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 24px;
+    background: #1b2235;
+    color: #f5f3ef;
+    box-shadow: 0 30px 100px rgba(0, 0, 0, 0.6);
+  }
+  
+  .contact-admin-dialog::backdrop {
+    background: rgba(5, 8, 15, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  
+  .contact-admin-dialog-content {
+    position: relative;
+    padding: 32px;
+  }
+  
+  .contact-admin-dialog-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--ca-border);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ca-muted);
+  }
+  
+  .contact-admin-delete-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(237, 120, 120, 0.22);
+    border-radius: 18px;
+    background: rgba(237, 120, 120, 0.08);
+    color: #f0a0a0;
+  }
+  
+  .contact-admin-dialog h2 {
+    margin: 0 0 14px;
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+  
+  .contact-admin-dialog p {
+    margin: 0 0 18px;
+    color: var(--ca-muted);
+    font-size: 0.86rem;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+  }
+  
+  .contact-admin-dialog p strong {
+    color: #f5f3ef;
+  }
+  
+  .contact-admin-delete-preview {
+    padding: 16px;
+    margin-bottom: 18px;
+    border: 1px solid var(--ca-border);
+    border-radius: 12px;
+    background: rgba(8, 12, 21, 0.4);
+  }
+  
+  .contact-admin-delete-preview span {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--ca-muted);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+  }
+  
+  .contact-admin-delete-preview strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  
+  .contact-admin-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 26px;
+  }
+  
+  .contact-admin-confirm-delete {
+    border-color: transparent;
+    background: #b84e56;
+    color: #fff;
+  }
+  
+  .contact-admin-confirm-delete:hover:not(:disabled) {
+    background: #d05b64;
+  }
+  
+  /* FOOTER */
+  
+  .contact-admin-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 36px 10px 10px;
+    color: var(--ca-muted);
+    font-size: 0.72rem;
+    line-height: 1.6;
+    text-align: center;
+  }
+  
+  .contact-admin-footer svg {
+    color: var(--ca-gold);
+  }
+  
+  /* ACCESSIBILITY */
+  
+  .contact-admin-page button:focus-visible,
+  .contact-admin-page a:focus-visible {
+    outline: 2px solid var(--ca-gold);
+    outline-offset: 3px;
+  }
+  
+  /* TABLET */
+  
+  @media (max-width: 1000px) {
+    .contact-admin-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  
+    .contact-admin-stat {
+      min-height: 100px;
+    }
+  
+    .contact-admin-filters {
+      gap: 12px;
+    }
+  
+    .contact-admin-search {
+      flex-basis: 100%;
+    }
+  
+    .contact-admin-filter-select {
+      max-width: none;
+    }
+  }
+  
+  /* MOBILE */
+  
+  @media (max-width: 700px) {
+    .contact-admin-page {
+      width: calc(100% - 28px);
+      padding: 24px 0 32px;
+    }
+  
+    .contact-admin-back {
+      margin-bottom: 22px;
+    }
+  
+    .contact-admin-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+  
+    .contact-admin-header h1 {
+      font-size: 2.3rem;
+    }
+  
+    .contact-admin-refresh {
+      width: 100%;
+    }
+  
+    .contact-admin-stats {
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+  
+    .contact-admin-stat {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 130px;
+      padding: 16px;
+      border-radius: 15px;
+    }
+  
+    .contact-admin-stat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+    }
+  
+    .contact-admin-stat strong {
+      font-size: 1.7rem;
+    }
+  
+    .contact-admin-stat span {
+      font-size: 0.72rem;
+    }
+  
+    .contact-admin-filters {
+      padding: 16px;
+      border-radius: 15px;
+    }
+  
+    .contact-admin-filter-select {
+      flex: 1 1 120px;
+      min-width: 0;
+    }
+  
+    .contact-admin-search input,
+    .contact-admin-filter-select select,
+    .contact-admin-notes textarea {
+      font-size: 16px;
+    }
+  
+    .contact-admin-clear-filters {
+      width: 100%;
+      min-height: 32px;
+    }
+  
+    .contact-admin-message {
+      padding: 18px;
+      border-radius: 16px;
+    }
+  
+    .contact-admin-message-header {
+      flex-direction: column;
+      gap: 14px;
+    }
+  
+    .contact-admin-badges {
+      justify-content: flex-start;
+    }
+  
+    .contact-admin-contact-details {
+      flex-direction: column;
+      gap: 12px;
+    }
+  
+    .contact-admin-message-body {
+      padding: 16px;
+    }
+  
+    .contact-admin-message-body p {
+      font-size: 0.86rem;
+    }
+  
+    .contact-admin-communication {
+      gap: 8px;
+    }
+  
+    .contact-admin-communication > * {
+      flex: 1 1 auto;
+    }
+  
+    .contact-admin-notes {
+      padding: 16px;
+    }
+  
+    .contact-admin-notes-footer {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  
+    .contact-admin-notes-footer > div {
+      width: 100%;
+    }
+  
+    .contact-admin-notes-footer button {
+      flex: 1;
+    }
+  
+    .contact-admin-message-footer {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 18px;
+    }
+  
+    .contact-admin-status-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+  
+    .contact-admin-status-button {
+      padding: 10px 6px;
+      font-size: 0.7rem;
+    }
+  
+    .contact-admin-status-button svg {
+      width: 13px;
+      height: 13px;
+    }
+  
+    .contact-admin-delete-button {
+      align-self: flex-end;
+    }
+  
+    .contact-admin-pagination {
+      flex-direction: column;
+      justify-content: center;
+    }
+  
+    .contact-admin-dialog-content {
+      padding: 26px 22px;
+    }
+  
+    .contact-admin-dialog-actions {
+      flex-direction: column-reverse;
+    }
+  
+    .contact-admin-dialog-actions > button {
+      width: 100%;
+    }
+  }
+  
+  /* SMALL MOBILE DEVICES */
+  
+  @media (max-width: 380px) {
+    .contact-admin-page {
+      width: calc(100% - 20px);
+    }
+  
+    .contact-admin-stat {
+      padding: 13px;
+    }
+  
+    .contact-admin-message {
+      padding: 14px;
+    }
+  
+    .contact-admin-status-button {
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.65rem;
+    }
+  
+    .contact-admin-filter-select {
+      flex-basis: 100%;
+    }
+  }
+  
+  /* REDUCED MOTION */
+  
+  @media (prefers-reduced-motion: reduce) {
+    .contact-admin-page *,
+    .contact-admin-page *::before,
+    .contact-admin-page *::after {
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  
+    .contact-admin-stat:hover,
+    .contact-admin-reply-button:hover,
+    .contact-admin-save-notes:hover {
+      transform: none;
+    }
+  
+    .contact-admin-spinner {
+      animation-duration: 2s;
+    }
+  }
+  
+  /* END OF CONTACT ADMIN STYLES */

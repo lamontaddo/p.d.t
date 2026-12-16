@@ -1,0 +1,567 @@
+
+.prayer-admin {
+    gap: 26px;
+  }
+  
+  .prayer-admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+  }
+  
+  .prayer-admin-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 0;
+  }
+  
+  .prayer-admin-intro h1 {
+    font-size: clamp(36px, 5vw, 62px);
+    font-weight: 500;
+    letter-spacing: -0.055em;
+  }
+  
+  .prayer-admin-intro p {
+    color: var(--admin-muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  
+  .prayer-private-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--admin-gold);
+    font-size: 11px;
+  }
+  
+  /* STATISTICS */
+  
+  .prayer-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  
+  .prayer-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 24px;
+    min-width: 0;
+  
+    border: 1px solid var(--admin-border);
+    border-radius: 18px;
+  
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--admin-white);
+  
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  
+    transition: background 200ms, border-color 200ms;
+  }
+  
+  .prayer-stat-card:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+  
+  .prayer-stat-card.selected {
+    border-color: rgba(216, 197, 166, 0.55);
+  }
+  
+  .prayer-stat-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--admin-muted);
+  }
+  
+  .prayer-stat-heading svg {
+    flex-shrink: 0;
+  }
+  
+  .prayer-stat-card strong {
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  
+  .prayer-stat-card.gold strong,
+  .prayer-stat-card.gold svg {
+    color: #d8c5a6;
+  }
+  
+  .prayer-stat-card.purple strong,
+  .prayer-stat-card.purple svg {
+    color: #b4a5da;
+  }
+  
+  .prayer-stat-card.green strong,
+  .prayer-stat-card.green svg {
+    color: #86c9a4;
+  }
+  
+  /* SEARCH AND FILTERS */
+  
+  .prayer-toolbar {
+    display: flex;
+    gap: 12px;
+  }
+  
+  .prayer-search {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 12px;
+  
+    min-width: 0;
+    min-height: 50px;
+    padding: 0 16px;
+  
+    border: 1px solid var(--admin-border);
+    border-radius: 12px;
+  
+    background: rgba(255, 255, 255, 0.035);
+    color: var(--admin-muted);
+  }
+  
+  .prayer-search:focus-within {
+    border-color: var(--admin-gold);
+  }
+  
+  .prayer-search input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--admin-white);
+    font: inherit;
+    font-size: 14px;
+  }
+  
+  .prayer-search input::-webkit-search-cancel-button {
+    display: none;
+  }
+  
+  .prayer-search button {
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: var(--admin-muted);
+    cursor: pointer;
+  }
+  
+  .prayer-category-filter {
+    min-height: 50px;
+    padding: 0 18px;
+  
+    border: 1px solid var(--admin-border);
+    border-radius: 12px;
+  
+    background: #171d2b;
+    color: var(--admin-white);
+  
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  
+  .prayer-status-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  
+  .prayer-status-filters button {
+    padding: 10px 18px;
+  
+    border: 1px solid var(--admin-border);
+    border-radius: 30px;
+  
+    background: transparent;
+    color: var(--admin-muted);
+  
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  
+  .prayer-status-filters button.active {
+    border-color: var(--admin-gold);
+    background: var(--admin-gold);
+    color: #0c101b;
+  }
+  
+  .prayer-result-count {
+    color: var(--admin-muted);
+    font-size: 12px;
+  }
+  
+  /* REQUEST CARDS */
+  
+  .prayer-request-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .prayer-request-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  
+    padding: 25px;
+  
+    border: 1px solid var(--admin-border);
+    border-radius: 18px;
+  
+    background: rgba(255, 255, 255, 0.035);
+  }
+  
+  .prayer-request-card.unread {
+    border-left: 3px solid var(--admin-gold);
+  }
+  
+  .prayer-request-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+  }
+  
+  .prayer-request-person {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+  }
+  
+  .prayer-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  
+    width: 46px;
+    height: 46px;
+  
+    border-radius: 14px;
+    background: rgba(216, 197, 166, 0.1);
+    color: var(--admin-gold);
+  }
+  
+  .prayer-request-person h2 {
+    font-size: 16px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  
+  .prayer-request-person span {
+    display: block;
+    margin-top: 5px;
+    color: var(--admin-muted);
+    font-size: 11px;
+  }
+  
+  .prayer-status-badge {
+    flex-shrink: 0;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+  }
+  
+  .prayer-status-badge.new {
+    background: rgba(216, 197, 166, 0.1);
+    color: #d8c5a6;
+  }
+  
+  .prayer-status-badge.reviewed {
+    background: rgba(180, 165, 218, 0.1);
+    color: #b4a5da;
+  }
+  
+  .prayer-status-badge.prayed {
+    background: rgba(134, 201, 164, 0.1);
+    color: #86c9a4;
+  }
+  
+  .prayer-request-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    color: var(--admin-muted);
+    font-size: 11px;
+  }
+  
+  .prayer-request-meta span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  
+  .prayer-request-message {
+    color: var(--admin-white);
+    font-size: 14px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  
+  .prayer-request-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+  
+    padding-top: 18px;
+    border-top: 1px solid var(--admin-border);
+  }
+  
+  .prayer-mark-button,
+  .prayer-delete-button,
+  .prayer-confirm-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  
+    min-height: 42px;
+    padding: 10px 15px;
+  
+    border: 1px solid transparent;
+    border-radius: 10px;
+  
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  
+  .prayer-mark-button {
+    background: rgba(134, 201, 164, 0.1);
+    border-color: rgba(134, 201, 164, 0.2);
+    color: #86c9a4;
+  }
+  
+  .prayer-mark-button:hover {
+    background: rgba(134, 201, 164, 0.18);
+  }
+  
+  .prayer-delete-button {
+    margin-left: auto;
+    color: #e99b9b;
+    background: rgba(233, 155, 155, 0.06);
+  }
+  
+  .prayer-delete-button:hover {
+    background: rgba(233, 155, 155, 0.15);
+  }
+  
+  .prayer-admin button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  /* EMPTY STATE AND PAGINATION */
+  
+  .prayer-inbox-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  
+    min-height: 300px;
+    padding: 30px;
+  
+    border: 1px dashed var(--admin-border);
+    border-radius: 20px;
+  
+    color: var(--admin-gold);
+    text-align: center;
+  }
+  
+  .prayer-inbox-empty h2 {
+    color: var(--admin-white);
+    font-size: 20px;
+    font-weight: 500;
+  }
+  
+  .prayer-inbox-empty p {
+    color: var(--admin-muted);
+    font-size: 13px;
+  }
+  
+  .prayer-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  
+    color: var(--admin-muted);
+    font-size: 12px;
+  }
+  
+  /* DELETE CONFIRMATION */
+  
+  .prayer-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+  
+    display: grid;
+    place-items: center;
+    padding: 20px;
+  
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(10px);
+  }
+  
+  .prayer-confirm-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  
+    width: 100%;
+    max-width: 430px;
+    max-height: 90svh;
+    overflow-y: auto;
+    padding: 30px;
+  
+    border: 1px solid var(--admin-border);
+    border-radius: 22px;
+    background: #171d2b;
+  
+    box-shadow: 0 30px 100px rgba(0, 0, 0, 0.4);
+  }
+  
+  .prayer-danger-icon {
+    display: grid;
+    place-items: center;
+  
+    width: 54px;
+    height: 54px;
+  
+    border-radius: 15px;
+    background: rgba(233, 155, 155, 0.1);
+    color: #e99b9b;
+  }
+  
+  .prayer-confirm-modal h2 {
+    font-size: 23px;
+    font-weight: 500;
+  }
+  
+  .prayer-confirm-modal p {
+    color: var(--admin-muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  
+  .prayer-modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  
+  .prayer-modal-actions button {
+    flex: 1;
+  }
+  
+  .prayer-confirm-delete {
+    background: #a43d45;
+    color: white;
+  }
+  
+  /* DASHBOARD MODULE LINK */
+  
+  .admin-module-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+  
+    color: var(--admin-gold);
+    font-size: 12px;
+    text-decoration: none;
+  }
+  
+  .admin-module-link:hover {
+    text-decoration: underline;
+  }
+  
+  /* RESPONSIVE */
+  
+  @media (max-width: 900px) {
+    .prayer-stat-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .prayer-admin {
+      gap: 20px;
+    }
+  
+    .prayer-stat-grid {
+      gap: 10px;
+    }
+  
+    .prayer-stat-card {
+      padding: 17px;
+      gap: 18px;
+    }
+  
+    .prayer-stat-heading {
+      font-size: 10px;
+    }
+  
+    .prayer-stat-card strong {
+      font-size: 29px;
+    }
+  
+    .prayer-toolbar {
+      flex-direction: column;
+    }
+  
+    .prayer-search input {
+      font-size: 16px;
+    }
+  
+    .prayer-status-filters {
+      gap: 7px;
+    }
+  
+    .prayer-status-filters button {
+      padding: 9px 12px;
+      font-size: 11px;
+    }
+  
+    .prayer-request-card {
+      padding: 18px;
+      gap: 17px;
+    }
+  
+    .prayer-request-actions button {
+      font-size: 11px;
+      padding: 9px 12px;
+    }
+  
+    .prayer-pagination {
+      font-size: 10px;
+    }
+  
+    .prayer-confirm-modal {
+      padding: 24px;
+    }
+  }
+  

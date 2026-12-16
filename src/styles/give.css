@@ -1,0 +1,2301 @@
+/* =========================================
+   P.D.T. — GIVE PAGE
+   CINEMATIC GENEROSITY EXPERIENCE
+========================================= */
+
+.give-page {
+    --give-gold: #d8c5a6;
+    --give-gold-light: #f3e5c9;
+    --give-gold-dark: #9b8055;
+    --give-ivory: #f5f3ef;
+    --give-muted: #a9afbf;
+    --give-dark: #0c101b;
+    --give-surface: #1b2235;
+    --give-border: rgba(255, 255, 255, 0.12);
+  
+    position: relative;
+    width: min(1240px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 24px 0 40px;
+    color: var(--give-ivory);
+  }
+  
+  .give-page *,
+  .give-page *::before,
+  .give-page *::after {
+    box-sizing: border-box;
+  }
+  
+  .give-page button,
+  .give-page input {
+    font: inherit;
+  }
+  
+  .give-page button,
+  .give-page a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .give-page button {
+    cursor: pointer;
+  }
+  
+  .give-page a {
+    text-decoration: none;
+  }
+  
+  .give-page button:focus-visible,
+  .give-page a:focus-visible,
+  .give-page input:focus-visible {
+    outline: 2px solid var(--give-gold);
+    outline-offset: 5px;
+  }
+  
+  /* =========================================
+     BACK NAVIGATION
+  ========================================= */
+  
+  .give-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  
+    margin-bottom: 22px;
+    padding: 10px 15px;
+  
+    border: 1px solid var(--give-border);
+    border-radius: 12px;
+  
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(15px);
+  
+    color: var(--give-muted);
+    font-size: 13px;
+  
+    transition:
+      color 0.25s ease,
+      background 0.25s ease,
+      border-color 0.25s ease;
+  }
+  
+  .give-back:hover {
+    color: var(--give-gold);
+    background: rgba(216, 197, 166, 0.08);
+    border-color: rgba(216, 197, 166, 0.3);
+  }
+  
+  /* =========================================
+     CINEMATIC HERO
+  ========================================= */
+  
+  .give-hero {
+    position: relative;
+    isolation: isolate;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    min-height: 760px;
+    padding: 90px 30px 110px;
+  
+    overflow: hidden;
+  
+    border: 1px solid rgba(216, 197, 166, 0.22);
+    border-radius: 32px;
+  
+    background: #10131e;
+  
+    box-shadow:
+      0 35px 100px rgba(0, 0, 0, 0.35),
+      inset 0 0 80px rgba(216, 197, 166, 0.025);
+  }
+  
+  /* =========================================
+     ATMOSPHERIC BACKGROUND
+  ========================================= */
+  
+  .give-atmosphere {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  
+    overflow: hidden;
+    pointer-events: none;
+  }
+  
+  .give-atmosphere-image {
+    position: absolute;
+    inset: -5%;
+  
+    background-image:
+      url('/images/worship-2.webp');
+  
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  
+    opacity: 0.32;
+  
+    filter:
+      saturate(0.65)
+      brightness(0.75);
+  
+    animation:
+      give-background-drift 28s
+      ease-in-out infinite alternate;
+  }
+  
+  .give-atmosphere-overlay {
+    position: absolute;
+    inset: 0;
+  
+    background:
+      linear-gradient(
+        180deg,
+        rgba(12, 16, 27, 0.5) 0%,
+        rgba(12, 16, 27, 0.35) 35%,
+        rgba(12, 16, 27, 0.8) 75%,
+        #0c101b 100%
+      ),
+      radial-gradient(
+        ellipse at center,
+        rgba(155, 128, 85, 0.18),
+        transparent 70%
+      );
+  }
+  
+  .give-atmosphere-vignette {
+    position: absolute;
+    inset: 0;
+  
+    background:
+      radial-gradient(
+        ellipse at center,
+        transparent 15%,
+        rgba(5, 8, 15, 0.25) 65%,
+        rgba(5, 8, 15, 0.7) 100%
+      );
+  }
+  
+  @keyframes give-background-drift {
+    from {
+      transform: scale(1);
+    }
+  
+    to {
+      transform: scale(1.12) translateY(-1%);
+    }
+  }
+  
+  /* =========================================
+     GOLDEN LIGHT SOURCES
+  ========================================= */
+  
+  .give-light {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(70px);
+  }
+  
+  .give-light--left {
+    width: 480px;
+    height: 480px;
+  
+    left: -180px;
+    top: -120px;
+  
+    background:
+      radial-gradient(
+        circle,
+        rgba(216, 197, 166, 0.28),
+        transparent 70%
+      );
+  
+    animation:
+      give-light-float 14s
+      ease-in-out infinite alternate;
+  }
+  
+  .give-light--right {
+    width: 520px;
+    height: 520px;
+  
+    right: -200px;
+    bottom: -160px;
+  
+    background:
+      radial-gradient(
+        circle,
+        rgba(145, 129, 181, 0.23),
+        transparent 70%
+      );
+  
+    animation:
+      give-light-float 18s
+      ease-in-out infinite alternate-reverse;
+  }
+  
+  .give-light--center {
+    width: 650px;
+    height: 650px;
+  
+    left: 50%;
+    top: 50%;
+  
+    transform: translate(-50%, -50%);
+  
+    background:
+      radial-gradient(
+        circle,
+        rgba(216, 197, 166, 0.15),
+        transparent 65%
+      );
+  
+    animation:
+      give-center-breathe 8s
+      ease-in-out infinite;
+  }
+  
+  @keyframes give-light-float {
+    from {
+      transform: translate(0, 0);
+      opacity: 0.55;
+    }
+  
+    to {
+      transform: translate(70px, 50px);
+      opacity: 1;
+    }
+  }
+  
+  @keyframes give-center-breathe {
+    0%,
+    100% {
+      transform:
+        translate(-50%, -50%)
+        scale(0.9);
+  
+      opacity: 0.5;
+    }
+  
+    50% {
+      transform:
+        translate(-50%, -50%)
+        scale(1.15);
+  
+      opacity: 1;
+    }
+  }
+  
+  /* =========================================
+     ILLUMINATED RINGS
+  ========================================= */
+  
+  .give-rings {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+  
+    width: 680px;
+    height: 680px;
+  
+    transform: translate(-50%, -50%);
+  
+    display: grid;
+    place-items: center;
+  }
+  
+  .give-ring {
+    position: absolute;
+  
+    aspect-ratio: 1;
+    border-radius: 50%;
+  
+    border:
+      1px solid
+      rgba(216, 197, 166, 0.12);
+  
+    box-shadow:
+      0 0 45px rgba(216, 197, 166, 0.035),
+      inset 0 0 45px rgba(216, 197, 166, 0.025);
+  
+    animation:
+      give-ring-breathe 9s
+      ease-in-out infinite;
+  }
+  
+  .give-ring--one {
+    width: 64%;
+  }
+  
+  .give-ring--two {
+    width: 82%;
+    animation-delay: -3s;
+  }
+  
+  .give-ring--three {
+    width: 100%;
+    animation-delay: -6s;
+  }
+  
+  @keyframes give-ring-breathe {
+    0%,
+    100% {
+      transform: scale(0.95);
+      opacity: 0.35;
+    }
+  
+    50% {
+      transform: scale(1.06);
+      opacity: 0.9;
+    }
+  }
+  
+  /* =========================================
+     FLOATING GOLDEN PARTICLES
+  ========================================= */
+  
+  .give-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  
+  .give-particle {
+    position: absolute;
+    bottom: -20px;
+  
+    border-radius: 50%;
+  
+    background: #f4dfb6;
+  
+    box-shadow:
+      0 0 8px rgba(244, 223, 182, 0.8),
+      0 0 18px rgba(216, 197, 166, 0.35);
+  
+    opacity: 0;
+  
+    animation:
+      give-particle-rise
+      var(--particle-duration, 12s)
+      linear
+      var(--particle-delay, 0s)
+      infinite;
+  }
+  
+  @keyframes give-particle-rise {
+    0% {
+      transform: translate3d(0, 0, 0);
+      opacity: 0;
+    }
+  
+    15% {
+      opacity: var(--particle-opacity, 0.5);
+    }
+  
+    75% {
+      opacity: var(--particle-opacity, 0.5);
+    }
+  
+    100% {
+      transform:
+        translate3d(
+          var(--particle-drift, 0px),
+          -850px,
+          0
+        );
+  
+      opacity: 0;
+    }
+  }
+  
+  /* =========================================
+     HERO CONTENT
+  ========================================= */
+  
+  .give-hero-content {
+    position: relative;
+    z-index: 2;
+  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  
+    width: 100%;
+    max-width: 850px;
+  
+    text-align: center;
+  }
+  
+  .give-hero-emblem {
+    display: grid;
+    place-items: center;
+  
+    width: 86px;
+    height: 86px;
+  
+    margin-bottom: 30px;
+  
+    border:
+      1px solid
+      rgba(216, 197, 166, 0.3);
+  
+    border-radius: 50%;
+  
+    color: var(--give-gold);
+  
+    background:
+      linear-gradient(
+        145deg,
+        rgba(216, 197, 166, 0.15),
+        rgba(216, 197, 166, 0.025)
+      );
+  
+    backdrop-filter: blur(18px);
+  
+    box-shadow:
+      0 0 40px rgba(216, 197, 166, 0.1),
+      inset 0 0 20px rgba(216, 197, 166, 0.06);
+  }
+  
+  .give-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    gap: 14px;
+  
+    margin-bottom: 25px;
+  
+    color: var(--give-gold);
+  
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+  }
+  
+  .give-eyebrow > span {
+    width: 30px;
+    height: 1px;
+  
+    background:
+      linear-gradient(
+        90deg,
+        transparent,
+        var(--give-gold)
+      );
+  }
+  
+  .give-eyebrow > span:last-child {
+    transform: rotate(180deg);
+  }
+  
+  .give-hero h1 {
+    margin: 0;
+  
+    font-size: clamp(65px, 9vw, 120px);
+    font-weight: 500;
+    letter-spacing: -0.065em;
+    line-height: 0.98;
+  
+    text-shadow:
+      0 10px 50px rgba(0, 0, 0, 0.35);
+  }
+  
+  .give-hero h1 > span {
+    display: block;
+  
+    margin-top: 7px;
+  
+    font-family:
+      Georgia,
+      'Times New Roman',
+      serif;
+  
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -0.055em;
+  
+    color: var(--give-gold);
+  
+    background:
+      linear-gradient(
+        110deg,
+        #a98c60 0%,
+        #d8c5a6 25%,
+        #fff0d3 48%,
+        #d8c5a6 70%,
+        #a98c60 100%
+      );
+  
+    background-size: 250% auto;
+  
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  
+    animation:
+      give-gold-text 9s linear infinite;
+  }
+  
+  @keyframes give-gold-text {
+    from {
+      background-position: 0% center;
+    }
+  
+    to {
+      background-position: 250% center;
+    }
+  }
+  
+  .give-hero-description {
+    max-width: 600px;
+  
+    margin: 28px 0 0;
+  
+    color: #d1d0d5;
+  
+    font-size: clamp(15px, 2vw, 19px);
+    font-weight: 300;
+    line-height: 1.85;
+  }
+  
+  .give-hero-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    gap: 15px;
+  
+    margin: 28px 0;
+  
+    color: var(--give-gold);
+  }
+  
+  .give-hero-divider > span {
+    width: 65px;
+    height: 1px;
+  
+    background:
+      linear-gradient(
+        90deg,
+        transparent,
+        rgba(216, 197, 166, 0.65)
+      );
+  }
+  
+  .give-hero-divider > span:last-child {
+    transform: rotate(180deg);
+  }
+  
+  .give-hero-scripture {
+    margin: 0;
+  
+    color: var(--give-gold-light);
+  
+    font-family:
+      Georgia,
+      'Times New Roman',
+      serif;
+  
+    font-size: clamp(18px, 2.4vw, 25px);
+    font-style: italic;
+    line-height: 1.6;
+  }
+  
+  .give-hero-scripture cite {
+    display: block;
+  
+    margin-top: 10px;
+  
+    color: var(--give-muted);
+  
+    font-family: inherit;
+    font-size: 11px;
+    font-style: normal;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  
+  /* =========================================
+     PRIMARY GIVING BUTTON
+  ========================================= */
+  
+  .give-hero-actions {
+    margin-top: 32px;
+  }
+  
+  .give-primary-button {
+    position: relative;
+  
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  
+    gap: 13px;
+  
+    min-height: 58px;
+    padding: 16px 28px;
+  
+    overflow: hidden;
+  
+    border: 1px solid #e7d6b8;
+    border-radius: 15px;
+  
+    background:
+      linear-gradient(
+        120deg,
+        #e8d9bf,
+        #d8c5a6,
+        #bda37c
+      );
+  
+    color: #141821;
+  
+    font-size: 15px;
+    font-weight: 650;
+  
+    box-shadow:
+      0 10px 35px rgba(216, 197, 166, 0.2);
+  
+    transition: box-shadow 0.3s ease;
+  }
+  
+  .give-primary-button:hover {
+    box-shadow:
+      0 12px 45px rgba(216, 197, 166, 0.35);
+  }
+  
+  .give-primary-button::after {
+    position: absolute;
+    inset: 0;
+  
+    content: '';
+  
+    background:
+      linear-gradient(
+        110deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.35) 50%,
+        transparent 80%
+      );
+  
+    transform: translateX(-120%);
+  
+    animation:
+      give-button-shine 6s
+      ease-in-out infinite;
+  
+    pointer-events: none;
+  }
+  
+  @keyframes give-button-shine {
+    0%,
+    65% {
+      transform: translateX(-120%);
+    }
+  
+    90%,
+    100% {
+      transform: translateX(120%);
+    }
+  }
+  
+  /* =========================================
+     HERO SCROLL INDICATOR
+  ========================================= */
+  
+  .give-scroll-indicator {
+    position: absolute;
+    bottom: 34px;
+    left: 50%;
+  
+    width: 1px;
+    height: 38px;
+  
+    overflow: hidden;
+  
+    background:
+      rgba(216, 197, 166, 0.15);
+  }
+  
+  .give-scroll-indicator > span {
+    display: block;
+  
+    width: 1px;
+    height: 18px;
+  
+    background: var(--give-gold);
+  
+    animation:
+      give-scroll-line 2.2s
+      ease-in-out infinite;
+  }
+  
+  @keyframes give-scroll-line {
+    from {
+      transform: translateY(-20px);
+    }
+  
+    to {
+      transform: translateY(40px);
+    }
+  }
+  
+  .give-hero-brand {
+    position: absolute;
+    bottom: 32px;
+    left: 30px;
+  
+    color: rgba(216, 197, 166, 0.65);
+  
+    font-size: 9px;
+    letter-spacing: 0.22em;
+  }
+  
+  /* =========================================
+     SHARED SECTION TYPOGRAPHY
+  ========================================= */
+  
+  .give-section-eyebrow {
+    display: inline-block;
+  
+    color: var(--give-gold);
+  
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    line-height: 1.7;
+  }
+  
+  .give-introduction h2,
+  .give-online-heading h2,
+  .give-section-heading h2,
+  .give-context-heading h2 {
+    margin: 18px 0;
+  
+    color: var(--give-ivory);
+  
+    font-size: clamp(34px, 5vw, 62px);
+    font-weight: 450;
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+  }
+  
+  .give-introduction h2 > span,
+  .give-section-heading h2 > span {
+    color: var(--give-gold);
+  }
+  
+  .give-introduction p,
+  .give-online-heading p,
+  .give-section-heading p {
+    max-width: 660px;
+  
+    margin: 0 auto;
+  
+    color: var(--give-muted);
+  
+    font-size: 16px;
+    line-height: 1.9;
+  }
+  
+  /* =========================================
+     GIVING INTRODUCTION
+  ========================================= */
+  
+  .give-introduction {
+    max-width: 850px;
+  
+    margin: 0 auto;
+    padding: 110px 20px;
+  
+    text-align: center;
+  }
+  
+  /* =========================================
+     ONLINE GIVING SECTION
+  ========================================= */
+  
+  .give-online-section {
+    position: relative;
+    isolation: isolate;
+  
+    padding: 75px 35px;
+  
+    overflow: hidden;
+  
+    border:
+      1px solid
+      rgba(216, 197, 166, 0.18);
+  
+    border-radius: 30px;
+  
+    background:
+      linear-gradient(
+        145deg,
+        rgba(27, 34, 53, 0.9),
+        rgba(12, 16, 27, 0.9)
+      );
+  
+    backdrop-filter: blur(20px);
+  
+    scroll-margin-top: 120px;
+  }
+  
+  .give-online-ambient {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  
+    pointer-events: none;
+  
+    background:
+      radial-gradient(
+        ellipse at 50% 20%,
+        rgba(216, 197, 166, 0.12),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse at 100% 100%,
+        rgba(145, 129, 181, 0.1),
+        transparent 50%
+      );
+  }
+  
+  .give-online-heading {
+    position: relative;
+  
+    margin-bottom: 40px;
+  
+    text-align: center;
+  }
+  
+  .give-payment-grid {
+    position: relative;
+  
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  
+    gap: 25px;
+  }
+  
+  /* =========================================
+     CASH APP PAYMENT CARD
+  ========================================= */
+  
+  .give-payment-card {
+    position: relative;
+    isolation: isolate;
+  
+    flex: 1 1 420px;
+  
+    width: 100%;
+    max-width: 490px;
+  
+    overflow: hidden;
+  
+    border:
+      1px solid
+      rgba(216, 197, 166, 0.38);
+  
+    border-radius: 28px;
+  
+    background:
+      linear-gradient(
+        145deg,
+        rgba(43, 49, 65, 0.96),
+        rgba(18, 23, 36, 0.98)
+      );
+  
+    box-shadow:
+      0 25px 70px rgba(0, 0, 0, 0.35),
+      0 0 60px rgba(216, 197, 166, 0.055);
+  }
+  
+  .give-payment-glow {
+    position: absolute;
+    top: -170px;
+    left: 50%;
+    z-index: -1;
+  
+    width: 400px;
+    height: 400px;
+  
+    transform: translateX(-50%);
+  
+    border-radius: 50%;
+  
+    background:
+      radial-gradient(
+        circle,
+        rgba(216, 197, 166, 0.17),
+        transparent 70%
+      );
+  
+    pointer-events: none;
+  }
+  
+  .give-payment-shimmer {
+    position: absolute;
+    inset: 0;
+  
+    background:
+      linear-gradient(
+        125deg,
+        transparent 30%,
+        rgba(216, 197, 166, 0.035) 48%,
+        rgba(216, 197, 166, 0.06) 50%,
+        transparent 70%
+      );
+  
+    transform: translateX(-120%);
+  
+    animation:
+      give-card-shimmer 12s
+      ease-in-out infinite;
+  
+    pointer-events: none;
+  }
+  
+  @keyframes give-card-shimmer {
+    0%,
+    50% {
+      transform: translateX(-120%);
+    }
+  
+    80%,
+    100% {
+      transform: translateX(120%);
+    }
+  }
+  
+  .give-payment-content {
+    position: relative;
+  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  
+    padding: 38px;
+  
+    text-align: center;
+  }
+  
+  .give-payment-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  
+    gap: 8px;
+  
+    margin-bottom: 25px;
+  
+    color: var(--give-gold);
+  
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.19em;
+  }
+  
+  .give-live-dot {
+    width: 7px;
+    height: 7px;
+  
+    border-radius: 50%;
+  
+    background: #79d9a3;
+  
+    box-shadow:
+      0 0 10px rgba(121, 217, 163, 0.5);
+  }
+  
+  /* =========================================
+     CASH APP ICON
+  ========================================= */
+  
+  .give-cashapp-icon {
+    display: grid;
+    place-items: center;
+  
+    width: 90px;
+    height: 90px;
+  
+    margin-bottom: 26px;
+  
+    border-radius: 24px;
+  
+    background:
+      linear-gradient(
+        145deg,
+        #19e36b,
+        #00b83e
+      );
+  
+    color: #ffffff;
+  
+    font-family: Arial, sans-serif;
+    font-size: 61px;
+    font-weight: 700;
+    line-height: 1;
+  
+    box-shadow:
+      0 12px 35px rgba(0, 200, 65, 0.2),
+      inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  }
+  
+  .give-payment-content h3 {
+    margin: 0 0 12px;
+  
+    color: var(--give-ivory);
+  
+    font-size: clamp(24px, 3vw, 31px);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+  }
+  
+  .give-payment-content > p {
+    margin: 0;
+  
+    color: var(--give-muted);
+  
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  
+  /* =========================================
+     CASHTAG DISPLAY
+  ========================================= */
+  
+  .give-handle-container {
+    width: 100%;
+  
+    margin: 28px 0 10px;
+    padding: 22px 16px 12px;
+  
+    border: 1px solid var(--give-border);
+    border-radius: 18px;
+  
+    background: rgba(5, 8, 15, 0.27);
+  }
+  
+  .give-handle-container label {
+    display: block;
+  
+    margin-bottom: 10px;
+  
+    color: var(--give-muted);
+  
+    font-size: 10px;
+    letter-spacing: 0.17em;
+  }
+  
+  .give-handle {
+    display: block;
+  
+    width: 100%;
+    min-width: 0;
+  
+    padding: 8px 2px;
+  
+    border: 0;
+    border-radius: 6px;
+  
+    background: transparent;
+  
+    color: var(--give-gold-light);
+  
+    font-size: clamp(23px, 3.5vw, 30px) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.025em;
+    text-align: center;
+  
+    cursor: text;
+  }
+  
+  .give-handle::selection {
+    background: var(--give-gold);
+    color: var(--give-dark);
+  }
+  
+  .give-copy-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  
+    gap: 8px;
+  
+    margin-top: 12px;
+    padding: 10px 16px;
+  
+    border:
+      1px solid
+      rgba(216, 197, 166, 0.2);
+  
+    border-radius: 10px;
+  
+    background:
+      rgba(216, 197, 166, 0.06);
+  
+    color: var(--give-gold);
+  
+    font-size: 12px !important;
+  
+    transition:
+      background 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease;
+  }
+  
+  .give-copy-button:hover {
+    background:
+      rgba(216, 197, 166, 0.13);
+  
+    border-color:
+      rgba(216, 197, 166, 0.4);
+  }
+  
+  .give-copy-button.is-copied {
+    color: #9bdfb8;
+  
+    border-color:
+      rgba(155, 223, 184, 0.3);
+  
+    background:
+      rgba(155, 223, 184, 0.08);
+  }
+  
+  .give-copy-feedback {
+    min-height: 28px;
+  
+    padding-top: 9px;
+  
+    color: var(--give-muted);
+  
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  
+  /* =========================================
+     GIVE NOW PAYMENT BUTTON
+  ========================================= */
+  
+  .give-payment-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    gap: 12px;
+  
+    width: 100%;
+    min-height: 62px;
+  
+    margin-top: 8px;
+    padding: 18px 22px;
+  
+    border:
+      1px solid
+      rgba(255, 255, 255, 0.2);
+  
+    border-radius: 15px;
+  
+    background:
+      linear-gradient(
+        115deg,
+        #f1e2c7,
+        #d8c5a6 55%,
+        #bfa27a
+      );
+  
+    color: #111621;
+  
+    font-size: 16px;
+    font-weight: 650;
+  
+    box-shadow:
+      0 10px 30px rgba(216, 197, 166, 0.15);
+  
+    transition: box-shadow 0.3s ease;
+  }
+  
+  .give-payment-button:hover {
+    box-shadow:
+      0 15px 40px rgba(216, 197, 166, 0.3);
+  }
+  
+  .give-payment-button > span {
+    flex: 1;
+  }
+  
+  .give-payment-security {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    gap: 8px;
+  
+    margin-top: 20px;
+  
+    color: var(--give-muted);
+  
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  
+  .give-payment-security > svg {
+    flex-shrink: 0;
+    color: #9fcbb3;
+  }
+  
+  .give-payment-content
+  .give-recipient-reminder {
+    max-width: 320px;
+  
+    margin-top: 13px;
+  
+    color: #b7ad9e;
+  
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  
+  .give-online-disclaimer {
+    max-width: 500px;
+  
+    margin: 28px auto 0;
+  
+    color: var(--give-muted);
+  
+    font-size: 11px;
+    line-height: 1.8;
+    text-align: center;
+  }
+  
+  /* =========================================
+     UNAVAILABLE GIVING STATE
+  ========================================= */
+  
+  .give-unavailable {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  
+    gap: 15px;
+  
+    width: 100%;
+    max-width: 500px;
+  
+    padding: 40px 25px;
+  
+    border: 1px solid var(--give-border);
+    border-radius: 22px;
+  
+    background: rgba(255, 255, 255, 0.035);
+  
+    text-align: center;
+  }
+  
+  .give-unavailable > svg {
+    color: var(--give-gold);
+  }
+  
+  .give-unavailable h3,
+  .give-unavailable p {
+    margin: 0;
+  }
+  
+  .give-unavailable p {
+    color: var(--give-muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  
+  .give-unavailable a {
+    display: inline-flex;
+    align-items: center;
+  
+    gap: 9px;
+  
+    color: var(--give-gold);
+    font-size: 14px;
+  }
+  
+  /* =========================================
+     GENEROSITY PURPOSE SECTION
+  ========================================= */
+  
+  .give-purpose-section {
+    padding: 105px 0;
+  }
+  
+  .give-section-heading {
+    max-width: 800px;
+  
+    margin: 0 auto 45px;
+    padding: 0 15px;
+  
+    text-align: center;
+  }
+  
+  .give-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  
+    gap: 20px;
+  }
+  
+  /* =========================================
+     GENEROSITY PILLAR CARDS
+  ========================================= */
+  
+  .give-pillar-card {
+    position: relative;
+    isolation: isolate;
+  
+    min-height: 270px;
+  
+    padding: 32px;
+  
+    overflow: hidden;
+  
+    border: 1px solid var(--give-border);
+    border-radius: 23px;
+  
+    background:
+      linear-gradient(
+        145deg,
+        rgba(27, 34, 53, 0.8),
+        rgba(18, 23, 36, 0.7)
+      );
+  
+    backdrop-filter: blur(18px);
+  
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  
+  .give-pillar-card:hover {
+    border-color:
+      rgba(216, 197, 166, 0.32);
+  
+    box-shadow:
+      0 15px 40px rgba(0, 0, 0, 0.18);
+  }
+  
+  .give-pillar-number {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    z-index: -1;
+  
+    color:
+      rgba(216, 197, 166, 0.07);
+  
+    font-family:
+      Georgia,
+      'Times New Roman',
+      serif;
+  
+    font-size: 90px;
+    font-weight: 400;
+    line-height: 1;
+  }
+  
+  .give-pillar-icon {
+    display: grid;
+    place-items: center;
+  
+    width: 65px;
+    height: 65px;
+  
+    margin-bottom: 25px;
+  
+    border:
+      1px solid
+      rgba(216, 197, 166, 0.17);
+  
+    border-radius: 18px;
+  
+    background:
+      rgba(216, 197, 166, 0.075);
+  
+    color: var(--give-gold);
+  }
+  
+  .give-pillar-card h3 {
+    margin: 0 0 12px;
+  
+    color: var(--give-ivory);
+  
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+  
+  .give-pillar-card p {
+    margin: 0 0 24px;
+  
+    color: var(--give-muted);
+  
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  
+  .give-pillar-line {
+    position: absolute;
+    bottom: 0;
+    left: 32px;
+  
+    width: 45px;
+    height: 2px;
+  
+    background:
+      linear-gradient(
+        90deg,
+        var(--give-gold),
+        transparent
+      );
+  
+    transition: width 0.4s ease;
+  }
+  
+  .give-pillar-card:hover
+  .give-pillar-line {
+    width: 110px;
+  }
+  
+  /* =========================================
+     CINEMATIC SCRIPTURE SECTION
+  ========================================= */
+  
+  .give-scripture-section {
+    position: relative;
+    isolation: isolate;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    min-height: 440px;
+  
+    padding: 70px 40px;
+  
+    overflow: hidden;
+  
+    border:
+      1px solid
+      rgba(216, 197, 166, 0.2);
+  
+    border-radius: 30px;
+  
+    background: var(--give-dark);
+  }
+  
+  .give-scripture-background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  
+    background:
+      linear-gradient(
+        135deg,
+        rgba(12, 16, 27, 0.92),
+        rgba(12, 16, 27, 0.72),
+        rgba(12, 16, 27, 0.92)
+      ),
+      url('/images/worship-3.webp')
+        center / cover no-repeat;
+  }
+  
+  .give-scripture-section::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  
+    content: '';
+  
+    background:
+      radial-gradient(
+        ellipse at center,
+        rgba(216, 197, 166, 0.1),
+        transparent 70%
+      );
+  
+    pointer-events: none;
+  }
+  
+  .give-scripture-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  
+    max-width: 900px;
+  
+    text-align: center;
+  }
+  
+  .give-scripture-content > svg {
+    margin-bottom: 20px;
+  
+    color: var(--give-gold);
+  }
+  
+  .give-scripture-content blockquote {
+    margin: 26px 0;
+  
+    color: var(--give-gold-light);
+  
+    font-family:
+      Georgia,
+      'Times New Roman',
+      serif;
+  
+    font-size: clamp(24px, 3.5vw, 40px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.65;
+  }
+  
+  .give-scripture-content cite {
+    color: var(--give-muted);
+  
+    font-size: 11px;
+    font-style: normal;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  
+  /* =========================================
+     GRATITUDE SECTION
+  ========================================= */
+  
+  .give-gratitude {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  
+    max-width: 760px;
+  
+    margin: 0 auto;
+    padding: 110px 20px;
+  
+    text-align: center;
+  }
+  
+  .give-gratitude-icon {
+    display: grid;
+    place-items: center;
+  
+    width: 82px;
+    height: 82px;
+  
+    margin-bottom: 25px;
+  
+    border:
+      1px solid
+      rgba(216, 197, 166, 0.2);
+  
+    border-radius: 50%;
+  
+    background:
+      rgba(216, 197, 166, 0.07);
+  
+    color: var(--give-gold);
+  
+    box-shadow:
+      0 0 45px rgba(216, 197, 166, 0.07);
+  
+    animation:
+      give-gratitude-breathe 5s
+      ease-in-out infinite;
+  }
+  
+  @keyframes give-gratitude-breathe {
+    0%,
+    100% {
+      box-shadow:
+        0 0 25px rgba(216, 197, 166, 0.05);
+    }
+  
+    50% {
+      box-shadow:
+        0 0 55px rgba(216, 197, 166, 0.18);
+    }
+  }
+  
+  .give-gratitude h2 {
+    margin: 15px 0 20px;
+  
+    color: var(--give-gold);
+  
+    font-family:
+      Georgia,
+      'Times New Roman',
+      serif;
+  
+    font-size: clamp(55px, 8vw, 95px);
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -0.055em;
+    line-height: 1.15;
+  }
+  
+  .give-gratitude p {
+    max-width: 550px;
+  
+    margin: 0;
+  
+    color: var(--give-muted);
+  
+    font-size: 16px;
+    line-height: 1.9;
+  }
+  
+  .give-secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  
+    gap: 10px;
+  
+    margin-top: 30px;
+    padding: 15px 23px;
+  
+    border:
+      1px solid
+      rgba(216, 197, 166, 0.3);
+  
+    border-radius: 13px;
+  
+    background:
+      rgba(216, 197, 166, 0.06);
+  
+    color: var(--give-gold);
+  
+    font-size: 13px !important;
+  
+    transition:
+      background 0.3s ease,
+      border-color 0.3s ease;
+  }
+  
+  .give-secondary-button:hover {
+    background:
+      rgba(216, 197, 166, 0.13);
+  
+    border-color:
+      rgba(216, 197, 166, 0.5);
+  }
+  
+  /* =========================================
+     CONTEXTUAL NAVIGATION
+  ========================================= */
+  
+  .give-context-section {
+    padding: 38px;
+  
+    border: 1px solid var(--give-border);
+    border-radius: 25px;
+  
+    background:
+      rgba(27, 34, 53, 0.55);
+  
+    backdrop-filter: blur(18px);
+  }
+  
+  .give-context-heading {
+    margin-bottom: 28px;
+  }
+  
+  .give-context-heading h2 {
+    margin-bottom: 0;
+  
+    font-size: clamp(27px, 4vw, 38px);
+  }
+  
+  .give-context-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  
+    gap: 14px;
+  }
+  
+  .give-context-card {
+    display: flex;
+    align-items: center;
+  
+    gap: 14px;
+  
+    min-width: 0;
+  
+    padding: 20px 16px;
+  
+    border: 1px solid var(--give-border);
+    border-radius: 16px;
+  
+    background:
+      rgba(255, 255, 255, 0.035);
+  
+    color: var(--give-ivory);
+  
+    transition:
+      background 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s ease;
+  }
+  
+  .give-context-card:hover {
+    transform: translateY(-3px);
+  
+    background:
+      rgba(216, 197, 166, 0.07);
+  
+    border-color:
+      rgba(216, 197, 166, 0.3);
+  }
+  
+  .give-context-icon {
+    display: grid;
+    place-items: center;
+  
+    flex-shrink: 0;
+  
+    width: 46px;
+    height: 46px;
+  
+    border-radius: 13px;
+  
+    background:
+      rgba(216, 197, 166, 0.08);
+  
+    color: var(--give-gold);
+  }
+  
+  .give-context-card h3 {
+    margin: 0 0 5px;
+  
+    font-size: 14px;
+    font-weight: 550;
+  }
+  
+  .give-context-card p {
+    margin: 0;
+  
+    color: var(--give-muted);
+  
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  
+  .give-context-arrow {
+    flex-shrink: 0;
+  
+    margin-left: auto;
+  
+    color: var(--give-gold);
+  
+    transition: transform 0.25s ease;
+  }
+  
+  .give-context-card:hover
+  .give-context-arrow {
+    transform: translateX(3px);
+  }
+  
+  /* =========================================
+     FOOTER
+  ========================================= */
+  
+  .give-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  
+    gap: 14px;
+  
+    padding: 55px 15px 20px;
+  
+    text-align: center;
+  }
+  
+  .give-footer-line {
+    width: 100%;
+    height: 1px;
+  
+    margin-bottom: 20px;
+  
+    background:
+      linear-gradient(
+        90deg,
+        transparent,
+        rgba(216, 197, 166, 0.2),
+        transparent
+      );
+  }
+  
+  .give-footer > svg {
+    color: var(--give-gold);
+  }
+  
+  .give-footer > span {
+    color: var(--give-muted);
+  
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    line-height: 1.8;
+  }
+  
+  .give-footer > p {
+    margin: 0;
+  
+    color: rgba(216, 197, 166, 0.7);
+  
+    font-family:
+      Georgia,
+      'Times New Roman',
+      serif;
+  
+    font-size: 14px;
+    font-style: italic;
+  }
+  
+  /* =========================================
+     TABLET RESPONSIVENESS
+  ========================================= */
+  
+  @media (max-width: 1000px) {
+    .give-hero {
+      min-height: 700px;
+    }
+  
+    .give-pillars-grid {
+      gap: 14px;
+    }
+  
+    .give-pillar-card {
+      padding: 25px;
+    }
+  
+    .give-pillar-card h3 {
+      font-size: 19px;
+    }
+  
+    .give-context-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .give-context-card {
+      padding: 18px;
+    }
+  
+    .give-context-card h3 {
+      font-size: 15px;
+    }
+  
+    .give-context-card p {
+      font-size: 12px;
+    }
+  }
+  
+  /* =========================================
+     MOBILE RESPONSIVENESS
+  ========================================= */
+  
+  @media (max-width: 700px) {
+    .give-page {
+      width: calc(100% - 28px);
+      padding-top: 15px;
+    }
+  
+    .give-back {
+      margin-bottom: 16px;
+    }
+  
+    .give-hero {
+      min-height: 690px;
+  
+      padding: 60px 18px 85px;
+  
+      border-radius: 23px;
+    }
+  
+    .give-atmosphere-image {
+      background-position: 55% center;
+      opacity: 0.27;
+    }
+  
+    .give-rings {
+      width: 430px;
+      height: 430px;
+    }
+  
+    .give-light--left,
+    .give-light--right {
+      width: 300px;
+      height: 300px;
+  
+      filter: blur(45px);
+    }
+  
+    .give-light--center {
+      width: 400px;
+      height: 400px;
+  
+      filter: blur(45px);
+    }
+  
+    .give-hero-emblem {
+      width: 72px;
+      height: 72px;
+  
+      margin-bottom: 24px;
+    }
+  
+    .give-hero-emblem > svg {
+      width: 30px;
+      height: 30px;
+    }
+  
+    .give-eyebrow {
+      gap: 9px;
+  
+      margin-bottom: 22px;
+  
+      font-size: 9px;
+      letter-spacing: 0.2em;
+    }
+  
+    .give-eyebrow > span {
+      width: 16px;
+    }
+  
+    .give-hero h1 {
+      font-size: clamp(54px, 13vw, 85px);
+    }
+  
+    .give-hero-description {
+      margin-top: 23px;
+  
+      font-size: 14px;
+      line-height: 1.8;
+    }
+  
+    .give-hero-divider {
+      margin: 24px 0;
+    }
+  
+    .give-hero-divider > span {
+      width: 40px;
+    }
+  
+    .give-hero-scripture {
+      font-size: 19px;
+    }
+  
+    .give-hero-scripture cite {
+      font-size: 10px;
+    }
+  
+    .give-hero-actions {
+      margin-top: 28px;
+    }
+  
+    .give-primary-button {
+      min-height: 54px;
+      padding: 14px 22px;
+    }
+  
+    .give-hero-brand {
+      bottom: 20px;
+      left: 0;
+  
+      width: 100%;
+  
+      font-size: 8px;
+      text-align: center;
+    }
+  
+    .give-scroll-indicator {
+      bottom: 45px;
+      height: 22px;
+    }
+  
+    .give-introduction {
+      padding: 75px 12px;
+    }
+  
+    .give-section-eyebrow {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+    }
+  
+    .give-introduction h2,
+    .give-online-heading h2,
+    .give-section-heading h2 {
+      font-size: clamp(31px, 8vw, 43px);
+    }
+  
+    .give-introduction p,
+    .give-online-heading p,
+    .give-section-heading p {
+      font-size: 14px;
+      line-height: 1.85;
+    }
+  
+    .give-online-section {
+      padding: 45px 15px;
+  
+      border-radius: 23px;
+  
+      scroll-margin-top: 95px;
+    }
+  
+    .give-online-heading {
+      margin-bottom: 28px;
+    }
+  
+    .give-payment-card {
+      flex-basis: 100%;
+  
+      border-radius: 23px;
+    }
+  
+    .give-payment-content {
+      padding: 28px 20px;
+    }
+  
+    .give-cashapp-icon {
+      width: 78px;
+      height: 78px;
+  
+      border-radius: 21px;
+  
+      font-size: 53px;
+    }
+  
+    .give-payment-content h3 {
+      font-size: 25px;
+    }
+  
+    .give-payment-content > p {
+      font-size: 13px;
+    }
+  
+    .give-handle-container {
+      padding: 18px 10px 10px;
+    }
+  
+    .give-payment-button {
+      min-height: 58px;
+  
+      padding: 15px 18px;
+    }
+  
+    .give-purpose-section {
+      padding: 75px 0;
+    }
+  
+    .give-section-heading {
+      margin-bottom: 30px;
+    }
+  
+    .give-pillars-grid {
+      grid-template-columns: 1fr;
+  
+      gap: 15px;
+    }
+  
+    .give-pillar-card {
+      min-height: 220px;
+  
+      padding: 27px;
+  
+      border-radius: 20px;
+    }
+  
+    .give-pillar-icon {
+      margin-bottom: 20px;
+    }
+  
+    .give-pillar-card h3 {
+      font-size: 21px;
+    }
+  
+    .give-scripture-section {
+      min-height: 400px;
+  
+      padding: 45px 24px;
+  
+      border-radius: 23px;
+    }
+  
+    .give-scripture-content blockquote {
+      font-size: clamp(23px, 6vw, 30px);
+      line-height: 1.6;
+    }
+  
+    .give-scripture-content cite {
+      font-size: 10px;
+    }
+  
+    .give-gratitude {
+      padding: 75px 15px;
+    }
+  
+    .give-gratitude h2 {
+      font-size: 65px;
+    }
+  
+    .give-gratitude p {
+      font-size: 14px;
+    }
+  
+    .give-context-section {
+      padding: 25px 17px;
+  
+      border-radius: 22px;
+    }
+  
+    .give-context-heading {
+      margin-bottom: 22px;
+    }
+  
+    .give-context-card {
+      gap: 12px;
+  
+      padding: 16px 13px;
+    }
+  
+    .give-context-icon {
+      width: 42px;
+      height: 42px;
+    }
+  
+    .give-context-icon > svg {
+      width: 21px;
+      height: 21px;
+    }
+  
+    .give-context-card h3 {
+      font-size: 14px;
+    }
+  
+    .give-context-card p {
+      font-size: 11px;
+    }
+  
+    .give-footer {
+      padding-top: 40px;
+    }
+  
+    .give-footer > span {
+      font-size: 9px;
+    }
+  }
+  
+  /* =========================================
+     SMALL MOBILE DEVICES
+  ========================================= */
+  
+  @media (max-width: 380px) {
+    .give-page {
+      width: calc(100% - 20px);
+    }
+  
+    .give-hero {
+      min-height: 650px;
+  
+      padding-right: 12px;
+      padding-left: 12px;
+    }
+  
+    .give-hero h1 {
+      font-size: 51px;
+    }
+  
+    .give-eyebrow {
+      font-size: 8px;
+    }
+  
+    .give-hero-description {
+      font-size: 13px;
+    }
+  
+    .give-payment-content {
+      padding: 24px 14px;
+    }
+  
+    .give-payment-content h3 {
+      font-size: 22px;
+    }
+  
+    .give-handle {
+      font-size: 22px !important;
+    }
+  
+    .give-online-section {
+      padding-right: 12px;
+      padding-left: 12px;
+    }
+  
+    .give-context-section {
+      padding-right: 12px;
+      padding-left: 12px;
+    }
+  
+    .give-context-card {
+      gap: 9px;
+    }
+  
+    .give-context-icon {
+      width: 36px;
+      height: 36px;
+    }
+  }
+  
+  /* =========================================
+     REDUCED MOTION ACCESSIBILITY
+  ========================================= */
+  
+  @media (prefers-reduced-motion: reduce) {
+    .give-page *,
+    .give-page *::before,
+    .give-page *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  
+    .give-particles,
+    .give-scroll-indicator,
+    .give-payment-shimmer {
+      display: none;
+    }
+  
+    .give-hero h1 > span {
+      background: none;
+  
+      color: var(--give-gold);
+  
+      -webkit-text-fill-color:
+        var(--give-gold);
+    }
+  
+    .give-context-card:hover {
+      transform: none;
+    }
+  
+    .give-context-card:hover
+    .give-context-arrow {
+      transform: none;
+    }
+  }
+  
+  /* =========================================
+     END OF GIVE PAGE STYLES
+  ========================================= */

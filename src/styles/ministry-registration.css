@@ -1,0 +1,716 @@
+
+/* =========================================
+   MINISTRY REGISTRATION
+========================================= */
+
+.ministry-registration {
+    width: 100%;
+    margin-top: 28px;
+    padding: clamp(20px, 4vw, 40px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.07),
+      rgba(255, 255, 255, 0.025)
+    );
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-sizing: border-box;
+  }
+  
+  .ministry-registration *,
+  .ministry-registration *::before,
+  .ministry-registration *::after {
+    box-sizing: border-box;
+  }
+  
+  /* =========================================
+     HEADER
+  ========================================= */
+  
+  .ministry-registration-header {
+    max-width: 640px;
+    margin-bottom: 28px;
+  }
+  
+  .ministry-registration-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 22px;
+    border-radius: 18px;
+    background: rgba(216, 197, 166, 0.1);
+    border: 1px solid rgba(216, 197, 166, 0.2);
+    color: var(--champagne, #d8c5a6);
+  }
+  
+  .ministry-registration-eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--champagne, #d8c5a6);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+  }
+  
+  .ministry-registration-header h2,
+  .ministry-registration-success h2 {
+    margin: 0 0 14px;
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+    color: var(--ivory, #f5f3ef);
+  }
+  
+  .ministry-registration-header p,
+  .ministry-registration-success p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--muted, #a9afbf);
+  }
+  
+  /* =========================================
+     SELECTED MINISTRIES
+  ========================================= */
+  
+  .ministry-registration-summary {
+    padding: 20px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(216, 197, 166, 0.15);
+    border-radius: 16px;
+    background: rgba(216, 197, 166, 0.04);
+  }
+  
+  .ministry-registration-summary > span {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--champagne, #d8c5a6);
+  }
+  
+  .ministry-registration-chips,
+  .ministry-submitted-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .ministry-registration-chip,
+  .ministry-submitted-list > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 100px;
+    border: 1px solid rgba(216, 197, 166, 0.2);
+    background: rgba(216, 197, 166, 0.08);
+    color: var(--champagne, #d8c5a6);
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+  
+  .ministry-registration-chip svg,
+  .ministry-submitted-list svg {
+    flex-shrink: 0;
+  }
+  
+  .ministry-registration-chips > p {
+    margin: 0;
+    color: var(--muted, #a9afbf);
+    font-size: 0.85rem;
+  }
+  
+  /* =========================================
+     FORM LAYOUT
+  ========================================= */
+  
+  .ministry-registration-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  
+  .ministry-registration-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+  
+  .ministry-registration-fields:disabled {
+    opacity: 0.65;
+  }
+  
+  .ministry-registration-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  
+  .ministry-registration-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  
+  .ministry-registration-field label,
+  .ministry-connection-fieldset legend {
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--ivory, #f5f3ef);
+  }
+  
+  .ministry-registration-field label > span {
+    color: var(--champagne, #d8c5a6);
+  }
+  
+  .ministry-registration-field label small {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 0.68rem;
+    font-weight: 400;
+    color: var(--muted, #a9afbf);
+  }
+  
+  /* =========================================
+     INPUTS
+  ========================================= */
+  
+  .ministry-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  
+  .ministry-input-wrapper > svg {
+    position: absolute;
+    left: 16px;
+    color: var(--muted, #a9afbf);
+    pointer-events: none;
+    transition: color 0.2s ease;
+  }
+  
+  .ministry-input-wrapper:focus-within > svg {
+    color: var(--champagne, #d8c5a6);
+  }
+  
+  .ministry-registration-field input,
+  .ministry-registration-field textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 13px;
+    outline: none;
+    background: rgba(8, 12, 22, 0.48);
+    color: var(--ivory, #f5f3ef);
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    transition:
+      border-color 0.2s ease,
+      background 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  
+  .ministry-input-wrapper input {
+    min-height: 54px;
+    padding-left: 46px;
+  }
+  
+  .ministry-registration-field textarea {
+    min-height: 140px;
+    resize: vertical;
+  }
+  
+  .ministry-registration-field input::placeholder,
+  .ministry-registration-field textarea::placeholder {
+    color: rgba(169, 175, 191, 0.65);
+  }
+  
+  .ministry-registration-field input:focus,
+  .ministry-registration-field textarea:focus {
+    border-color: rgba(216, 197, 166, 0.65);
+    background: rgba(8, 12, 22, 0.7);
+    box-shadow: 0 0 0 3px rgba(216, 197, 166, 0.07);
+  }
+  
+  .ministry-character-count {
+    text-align: right;
+    font-size: 0.7rem;
+    color: var(--muted, #a9afbf);
+  }
+  
+  /* =========================================
+     CHURCH CONNECTION OPTIONS
+  ========================================= */
+  
+  .ministry-connection-fieldset {
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+  
+  .ministry-connection-fieldset legend {
+    margin-bottom: 12px;
+  }
+  
+  .ministry-connection-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  
+  .ministry-connection-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 58px;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.025);
+    color: var(--muted, #a9afbf);
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+  
+  .ministry-connection-option span {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  
+  .ministry-connection-option:hover {
+    border-color: rgba(216, 197, 166, 0.35);
+  }
+  
+  .ministry-connection-option.selected {
+    border-color: rgba(216, 197, 166, 0.45);
+    background: rgba(216, 197, 166, 0.08);
+    color: var(--champagne, #d8c5a6);
+  }
+  
+  .ministry-connection-option input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--champagne, #d8c5a6);
+    cursor: pointer;
+  }
+  
+  .ministry-connection-option:focus-within {
+    outline: 2px solid var(--champagne, #d8c5a6);
+    outline-offset: 3px;
+  }
+  
+  /* =========================================
+     PRIVACY
+  ========================================= */
+  
+  .ministry-privacy-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(145, 129, 181, 0.2);
+    background: rgba(145, 129, 181, 0.06);
+  }
+  
+  .ministry-privacy-notice > svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #b4a5d2;
+  }
+  
+  .ministry-privacy-notice strong {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--ivory, #f5f3ef);
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  
+  .ministry-privacy-notice p {
+    margin: 0;
+    color: var(--muted, #a9afbf);
+    font-size: 0.78rem;
+    line-height: 1.8;
+  }
+  
+  .ministry-privacy-notice p + p {
+    margin-top: 10px;
+  }
+  
+  /* =========================================
+     CONTACT CONSENT
+  ========================================= */
+  
+  .ministry-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+  }
+  
+  .ministry-consent input {
+    width: 19px;
+    height: 19px;
+    margin: 2px 0 0;
+    flex-shrink: 0;
+    accent-color: var(--champagne, #d8c5a6);
+    cursor: pointer;
+  }
+  
+  .ministry-consent span {
+    color: var(--ivory, #f5f3ef);
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+  
+  /* =========================================
+     SECURITY VERIFICATION
+  ========================================= */
+  
+  .ministry-verification {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    padding: 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.12);
+  }
+  
+  .ministry-verification-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.8rem;
+    color: var(--muted, #a9afbf);
+  }
+  
+  .ministry-verification-header svg {
+    color: var(--champagne, #d8c5a6);
+  }
+  
+  .ministry-verification-success {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: #8acba6;
+  }
+  
+  .ministry-verification-error {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    color: #f2a3a3;
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+  
+  .ministry-verification-error button {
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: 1px solid rgba(242, 163, 163, 0.3);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  
+  .ministry-verification-error button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  /* =========================================
+     SUBMISSION ERRORS
+  ========================================= */
+  
+  .ministry-registration-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(242, 163, 163, 0.2);
+    background: rgba(180, 65, 65, 0.09);
+    color: #f2a3a3;
+    font-size: 0.83rem;
+    line-height: 1.6;
+  }
+  
+  .ministry-registration-error svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  
+  /* =========================================
+     SUBMIT BUTTON
+  ========================================= */
+  
+  .ministry-registration-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 58px;
+    padding: 16px 24px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: linear-gradient(
+      135deg,
+      #e4d4b9,
+      #c4ae8c
+    );
+    color: #161820;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      opacity 0.2s ease;
+  }
+  
+  .ministry-registration-submit:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(216, 197, 166, 0.18);
+  }
+  
+  .ministry-registration-submit:not(:disabled):active {
+    transform: translateY(0);
+  }
+  
+  .ministry-registration-submit:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  
+  .ministry-registration-footer {
+    margin: -10px 0 0;
+    text-align: center;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--muted, #a9afbf);
+  }
+  
+  .ministry-registration-spinner {
+    animation: ministry-registration-spin 0.9s linear infinite;
+  }
+  
+  @keyframes ministry-registration-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  /* =========================================
+     SUCCESS CONFIRMATION
+  ========================================= */
+  
+  .ministry-registration-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+    padding: 30px 10px;
+    text-align: center;
+  }
+  
+  .ministry-success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 92px;
+    height: 92px;
+    margin-bottom: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(138, 203, 166, 0.25);
+    background: rgba(138, 203, 166, 0.08);
+    color: #8acba6;
+    box-shadow: 0 0 40px rgba(138, 203, 166, 0.07);
+  }
+  
+  .ministry-registration-success p {
+    max-width: 480px;
+  }
+  
+  .ministry-submitted-list {
+    justify-content: center;
+    margin: 28px 0;
+  }
+  
+  .ministry-registration-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 22px;
+    border: 1px solid rgba(216, 197, 166, 0.3);
+    border-radius: 12px;
+    background: rgba(216, 197, 166, 0.06);
+    color: var(--champagne, #d8c5a6);
+    font-family: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  
+  .ministry-registration-reset:hover {
+    background: rgba(216, 197, 166, 0.13);
+  }
+  
+  /* =========================================
+     KEYBOARD ACCESSIBILITY
+  ========================================= */
+  
+  .ministry-registration button:focus-visible,
+  .ministry-registration input[type='checkbox']:focus-visible {
+    outline: 2px solid var(--champagne, #d8c5a6);
+    outline-offset: 4px;
+  }
+  
+  /* =========================================
+     TABLET
+  ========================================= */
+  
+  @media (max-width: 900px) {
+    .ministry-connection-options {
+      grid-template-columns: 1fr;
+    }
+  
+    .ministry-connection-option {
+      min-height: 50px;
+    }
+  }
+  
+  /* =========================================
+     MOBILE
+  ========================================= */
+  
+  @media (max-width: 600px) {
+    .ministry-registration {
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 20px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+  
+    .ministry-registration-header {
+      margin-bottom: 22px;
+    }
+  
+    .ministry-registration-header h2,
+    .ministry-registration-success h2 {
+      font-size: 2rem;
+    }
+  
+    .ministry-registration-grid {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+  
+    .ministry-registration-form,
+    .ministry-registration-fields {
+      gap: 22px;
+    }
+  
+    .ministry-registration-field input,
+    .ministry-registration-field textarea {
+      font-size: 16px;
+    }
+  
+    .ministry-registration-summary {
+      padding: 15px;
+      margin-bottom: 24px;
+    }
+  
+    .ministry-registration-chip {
+      padding: 8px 11px;
+      font-size: 0.73rem;
+    }
+  
+    .ministry-privacy-notice {
+      padding: 15px;
+      gap: 10px;
+    }
+  
+    .ministry-verification {
+      padding: 10px;
+    }
+  
+    .ministry-registration-submit {
+      padding: 15px;
+      font-size: 0.85rem;
+    }
+  
+    .ministry-registration-success {
+      min-height: 360px;
+      padding: 20px 0;
+    }
+  
+    .ministry-registration-reset {
+      width: 100%;
+    }
+  }
+  
+  @media (max-width: 360px) {
+    .ministry-registration {
+      padding: 12px;
+    }
+  
+    .ministry-registration-header h2 {
+      font-size: 1.75rem;
+    }
+  
+    .ministry-registration-summary {
+      padding: 12px;
+    }
+  
+    .ministry-verification {
+      padding: 6px;
+    }
+  }
+  
+  /* =========================================
+     REDUCED MOTION
+  ========================================= */
+  
+  @media (prefers-reduced-motion: reduce) {
+    .ministry-registration *,
+    .ministry-registration *::before,
+    .ministry-registration *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  

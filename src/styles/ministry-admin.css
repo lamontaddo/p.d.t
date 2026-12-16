@@ -1,0 +1,1182 @@
+
+/* =========================================
+   MINISTRY ADMIN DASHBOARD
+========================================= */
+
+.ministry-admin {
+    --ministry-new: #e0b86e;
+    --ministry-contacted: #8baef2;
+    --ministry-connected: #8acba6;
+    --ministry-danger: #f2a3a3;
+  
+    width: 100%;
+    max-width: 1280px;
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: 32px 28px 80px;
+    color: var(--ivory, #f5f3ef);
+  }
+  
+  .ministry-admin *,
+  .ministry-admin *::before,
+  .ministry-admin *::after {
+    box-sizing: border-box;
+  }
+  
+  .ministry-admin button,
+  .ministry-admin input,
+  .ministry-admin select,
+  .ministry-admin textarea {
+    font-family: inherit;
+  }
+  
+  .ministry-admin button {
+    cursor: pointer;
+  }
+  
+  .ministry-admin button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  
+  .ministry-admin button:focus-visible,
+  .ministry-admin a:focus-visible,
+  .ministry-admin select:focus-visible {
+    outline: 2px solid var(--champagne, #d8c5a6);
+    outline-offset: 4px;
+  }
+  
+  /* =========================================
+     HEADER
+  ========================================= */
+  
+  .ministry-admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  
+  .ministry-admin-back,
+  .ministry-admin-refresh {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 11px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--muted, #a9afbf);
+    font-size: 0.82rem;
+    text-decoration: none;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+  
+  .ministry-admin-back:hover,
+  .ministry-admin-refresh:not(:disabled):hover {
+    background: rgba(216, 197, 166, 0.08);
+    color: var(--champagne, #d8c5a6);
+  }
+  
+  /* =========================================
+     INTRODUCTION
+  ========================================= */
+  
+  .ministry-admin-intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+  
+  .ministry-admin-eyebrow {
+    display: block;
+    margin-bottom: 14px;
+    color: var(--champagne, #d8c5a6);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+  }
+  
+  .ministry-admin-intro h1 {
+    margin: 0 0 14px;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+  }
+  
+  .ministry-admin-intro p {
+    max-width: 600px;
+    margin: 0;
+    color: var(--muted, #a9afbf);
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+  
+  .ministry-admin-private {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 10px 14px;
+    border: 1px solid rgba(145, 129, 181, 0.2);
+    border-radius: 100px;
+    background: rgba(145, 129, 181, 0.07);
+    color: #b4a5d2;
+    font-size: 0.72rem;
+  }
+  
+  /* =========================================
+     STATISTICS
+  ========================================= */
+  
+  .ministry-admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  
+  .ministry-admin-stat {
+    min-width: 0;
+    min-height: 142px;
+    padding: 22px;
+    text-align: left;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.07),
+      rgba(255, 255, 255, 0.025)
+    );
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: var(--ivory, #f5f3ef);
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease,
+      background 0.2s ease;
+  }
+  
+  .ministry-admin-stat:hover {
+    transform: translateY(-3px);
+    border-color: rgba(216, 197, 166, 0.3);
+  }
+  
+  .ministry-admin-stat.active {
+    border-color: rgba(216, 197, 166, 0.5);
+    background: rgba(216, 197, 166, 0.08);
+  }
+  
+  .ministry-admin-stat-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  
+  .ministry-admin-stat-top svg {
+    flex-shrink: 0;
+    color: var(--champagne, #d8c5a6);
+  }
+  
+  .ministry-admin-stat-top span {
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--muted, #a9afbf);
+  }
+  
+  .ministry-admin-stat strong {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .ministry-admin-stat.new svg,
+  .ministry-admin-stat.new strong {
+    color: var(--ministry-new);
+  }
+  
+  .ministry-admin-stat.contacted svg,
+  .ministry-admin-stat.contacted strong {
+    color: var(--ministry-contacted);
+  }
+  
+  .ministry-admin-stat.connected svg,
+  .ministry-admin-stat.connected strong {
+    color: var(--ministry-connected);
+  }
+  
+  /* =========================================
+     SEARCH AND FILTERS
+  ========================================= */
+  
+  .ministry-admin-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.035);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  .ministry-admin-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  
+  .ministry-admin-search > svg {
+    position: absolute;
+    left: 15px;
+    color: var(--muted, #a9afbf);
+    pointer-events: none;
+  }
+  
+  .ministry-admin-search input,
+  .ministry-admin-selects select {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 13px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    outline: none;
+    background: rgba(8, 12, 22, 0.5);
+    color: var(--ivory, #f5f3ef);
+    font-size: 0.82rem;
+    color-scheme: dark;
+  }
+  
+  .ministry-admin-search input {
+    padding-left: 44px;
+  }
+  
+  .ministry-admin-search input::placeholder {
+    color: rgba(169, 175, 191, 0.65);
+  }
+  
+  .ministry-admin-search input:focus,
+  .ministry-admin-selects select:focus {
+    border-color: rgba(216, 197, 166, 0.6);
+  }
+  
+  .ministry-admin-selects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  
+  .ministry-admin-selects select {
+    cursor: pointer;
+  }
+  
+  .ministry-admin-selects option {
+    background: #1b2235;
+    color: var(--ivory, #f5f3ef);
+  }
+  
+  .ministry-admin-status-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    grid-column: 1 / -1;
+    padding-top: 4px;
+  }
+  
+  .ministry-admin-status-filters button {
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 100px;
+    background: transparent;
+    color: var(--muted, #a9afbf);
+    font-size: 0.78rem;
+    transition: all 0.2s ease;
+  }
+  
+  .ministry-admin-status-filters button:hover {
+    color: var(--ivory, #f5f3ef);
+    border-color: rgba(216, 197, 166, 0.3);
+  }
+  
+  .ministry-admin-status-filters button.active {
+    background: rgba(216, 197, 166, 0.1);
+    border-color: rgba(216, 197, 166, 0.4);
+    color: var(--champagne, #d8c5a6);
+  }
+  
+  /* =========================================
+     RESULT COUNT
+  ========================================= */
+  
+  .ministry-admin-result-count {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 32px;
+    margin-bottom: 18px;
+    color: var(--muted, #a9afbf);
+    font-size: 0.8rem;
+  }
+  
+  .ministry-admin-result-count button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+    border: 0;
+    background: transparent;
+    color: var(--champagne, #d8c5a6);
+    font-size: 0.78rem;
+  }
+  
+  /* =========================================
+     REGISTRATION LIST
+  ========================================= */
+  
+  .ministry-admin-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  
+  .ministry-admin-card {
+    position: relative;
+    min-width: 0;
+    padding: 26px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-left: 3px solid transparent;
+    border-radius: 20px;
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.065),
+      rgba(255, 255, 255, 0.025)
+    );
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  .ministry-admin-card-new {
+    border-left-color: var(--ministry-new);
+  }
+  
+  .ministry-admin-card-contacted {
+    border-left-color: var(--ministry-contacted);
+  }
+  
+  .ministry-admin-card-connected {
+    border-left-color: var(--ministry-connected);
+  }
+  
+  /* =========================================
+     REGISTRATION HEADER
+  ========================================= */
+  
+  .ministry-admin-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  
+  .ministry-admin-person {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+  
+  .ministry-admin-person > div:last-child {
+    min-width: 0;
+  }
+  
+  .ministry-admin-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border: 1px solid rgba(216, 197, 166, 0.18);
+    border-radius: 16px;
+    background: rgba(216, 197, 166, 0.08);
+    color: var(--champagne, #d8c5a6);
+  }
+  
+  .ministry-admin-person h3 {
+    margin: 0 0 6px;
+    font-size: 1.15rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  
+  .ministry-admin-connection-type {
+    color: var(--muted, #a9afbf);
+    font-size: 0.76rem;
+  }
+  
+  .ministry-admin-status {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 7px 13px;
+    border: 1px solid currentColor;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 500;
+  }
+  
+  .ministry-admin-status.new {
+    color: var(--ministry-new);
+    background: rgba(224, 184, 110, 0.07);
+  }
+  
+  .ministry-admin-status.contacted {
+    color: var(--ministry-contacted);
+    background: rgba(139, 174, 242, 0.07);
+  }
+  
+  .ministry-admin-status.connected {
+    color: var(--ministry-connected);
+    background: rgba(138, 203, 166, 0.07);
+  }
+  
+  /* =========================================
+     CONTACT INFORMATION
+  ========================================= */
+  
+  .ministry-admin-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  
+  .ministry-admin-contact > a,
+  .ministry-admin-contact > div {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    color: var(--muted, #a9afbf);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    text-decoration: none;
+  }
+  
+  .ministry-admin-contact svg {
+    flex-shrink: 0;
+    color: var(--champagne, #d8c5a6);
+  }
+  
+  .ministry-admin-contact span {
+    overflow-wrap: anywhere;
+  }
+  
+  .ministry-admin-contact a:hover {
+    color: var(--champagne, #d8c5a6);
+  }
+  
+  /* =========================================
+     MINISTRY INTERESTS
+  ========================================= */
+  
+  .ministry-admin-section-label {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--champagne, #d8c5a6);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+  }
+  
+  .ministry-admin-interests {
+    margin-bottom: 22px;
+  }
+  
+  .ministry-admin-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .ministry-admin-chips > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid rgba(216, 197, 166, 0.16);
+    border-radius: 100px;
+    background: rgba(216, 197, 166, 0.06);
+    color: var(--champagne, #d8c5a6);
+    font-size: 0.75rem;
+  }
+  
+  .ministry-admin-chips svg {
+    flex-shrink: 0;
+  }
+  
+  /* =========================================
+     VISITOR MESSAGE
+  ========================================= */
+  
+  .ministry-admin-message {
+    padding: 18px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.12);
+  }
+  
+  .ministry-admin-message p {
+    margin: 0;
+    color: var(--ivory, #f5f3ef);
+    font-size: 0.87rem;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  
+  .ministry-admin-consent {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 22px;
+    color: var(--ministry-connected);
+    font-size: 0.73rem;
+  }
+  
+  /* =========================================
+     PRIVATE ADMIN NOTES
+  ========================================= */
+  
+  .ministry-admin-notes {
+    margin-bottom: 22px;
+    border: 1px solid rgba(145, 129, 181, 0.18);
+    border-radius: 14px;
+    background: rgba(145, 129, 181, 0.045);
+  }
+  
+  .ministry-admin-notes-toggle {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 48px;
+    padding: 14px 16px;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    color: #b4a5d2;
+    text-align: left;
+    font-size: 0.8rem;
+  }
+  
+  .ministry-admin-notes-toggle:hover {
+    background: rgba(145, 129, 181, 0.06);
+  }
+  
+  .ministry-admin-notes-indicator {
+    margin-left: auto;
+    color: var(--ministry-connected);
+    font-size: 0.68rem;
+  }
+  
+  .ministry-admin-notes-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 4px 16px 16px;
+  }
+  
+  .ministry-admin-notes-editor label {
+    color: var(--muted, #a9afbf);
+    font-size: 0.76rem;
+  }
+  
+  .ministry-admin-notes-editor textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+    border: 1px solid rgba(145, 129, 181, 0.2);
+    border-radius: 12px;
+    outline: none;
+    background: rgba(8, 12, 22, 0.5);
+    color: var(--ivory, #f5f3ef);
+    font-size: 0.85rem;
+    line-height: 1.7;
+    resize: vertical;
+  }
+  
+  .ministry-admin-notes-editor textarea:focus {
+    border-color: rgba(180, 165, 210, 0.6);
+  }
+  
+  .ministry-admin-notes-editor textarea::placeholder {
+    color: rgba(169, 175, 191, 0.6);
+  }
+  
+  .ministry-admin-notes-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  
+  .ministry-admin-notes-footer > span {
+    color: var(--muted, #a9afbf);
+    font-size: 0.7rem;
+  }
+  
+  .ministry-admin-save-notes {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid rgba(145, 129, 181, 0.35);
+    border-radius: 10px;
+    background: rgba(145, 129, 181, 0.12);
+    color: #c5b8df;
+    font-size: 0.76rem;
+  }
+  
+  .ministry-admin-save-notes:not(:disabled):hover {
+    background: rgba(145, 129, 181, 0.22);
+  }
+  
+  .ministry-admin-notes-success {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ministry-connected);
+    font-size: 0.75rem;
+  }
+  
+  /* =========================================
+     CARD ACTIONS
+  ========================================= */
+  
+  .ministry-admin-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  
+  .ministry-admin-status-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .ministry-admin-mark-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.025);
+    font-size: 0.75rem;
+    transition: background 0.2s ease;
+  }
+  
+  .ministry-admin-mark-button.new {
+    color: var(--ministry-new);
+  }
+  
+  .ministry-admin-mark-button.contacted {
+    color: var(--ministry-contacted);
+  }
+  
+  .ministry-admin-mark-button.connected {
+    color: var(--ministry-connected);
+  }
+  
+  .ministry-admin-mark-button:not(:disabled):hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  
+  .ministry-admin-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 1px solid rgba(242, 163, 163, 0.18);
+    border-radius: 10px;
+    background: rgba(180, 65, 65, 0.06);
+    color: var(--ministry-danger);
+  }
+  
+  .ministry-admin-delete-button:not(:disabled):hover {
+    background: rgba(180, 65, 65, 0.18);
+  }
+  
+  .ministry-admin-card-busy {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    color: var(--muted, #a9afbf);
+    font-size: 0.73rem;
+  }
+  
+  /* =========================================
+     LOADING AND EMPTY STATES
+  ========================================= */
+  
+  .ministry-admin-loading,
+  .ministry-admin-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-height: 260px;
+    padding: 40px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.025);
+    text-align: center;
+  }
+  
+  .ministry-admin-loading > svg,
+  .ministry-admin-empty > svg {
+    color: var(--champagne, #d8c5a6);
+  }
+  
+  .ministry-admin-empty h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 500;
+  }
+  
+  .ministry-admin-loading p,
+  .ministry-admin-empty p {
+    margin: 0;
+    color: var(--muted, #a9afbf);
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+  
+  .ministry-admin-empty button {
+    padding: 10px 18px;
+    border: 1px solid rgba(216, 197, 166, 0.25);
+    border-radius: 10px;
+    background: rgba(216, 197, 166, 0.06);
+    color: var(--champagne, #d8c5a6);
+    font-size: 0.78rem;
+  }
+  
+  /* =========================================
+     ERRORS
+  ========================================= */
+  
+  .ministry-admin-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(242, 163, 163, 0.2);
+    border-radius: 12px;
+    background: rgba(180, 65, 65, 0.08);
+    color: var(--ministry-danger);
+    font-size: 0.82rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  
+  .ministry-admin-error > svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  
+  .ministry-admin-error button {
+    margin-left: auto;
+    padding: 4px 8px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 0.78rem;
+  }
+  
+  /* =========================================
+     PAGINATION
+  ========================================= */
+  
+  .ministry-admin-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 32px;
+  }
+  
+  .ministry-admin-pagination button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ivory, #f5f3ef);
+    font-size: 0.78rem;
+  }
+  
+  .ministry-admin-pagination button:not(:disabled):hover {
+    background: rgba(216, 197, 166, 0.08);
+  }
+  
+  .ministry-admin-pagination > span {
+    color: var(--muted, #a9afbf);
+    font-size: 0.78rem;
+  }
+  
+  /* =========================================
+     DELETE CONFIRMATION DIALOG
+  ========================================= */
+  
+  .ministry-admin-delete-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(460px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    background: #1b2235;
+    color: var(--ivory, #f5f3ef);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  }
+  
+  .ministry-admin-delete-dialog::backdrop {
+    background: rgba(5, 8, 15, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  
+  .ministry-admin-confirm-content {
+    padding: 30px;
+  }
+  
+  .ministry-admin-danger-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 22px;
+    border: 1px solid rgba(242, 163, 163, 0.2);
+    border-radius: 18px;
+    background: rgba(180, 65, 65, 0.1);
+    color: var(--ministry-danger);
+  }
+  
+  .ministry-admin-confirm-content h2 {
+    margin: 0 0 14px;
+    font-size: 1.6rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+  
+  .ministry-admin-confirm-content p {
+    margin: 0;
+    color: var(--muted, #a9afbf);
+    font-size: 0.88rem;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+  
+  .ministry-admin-confirm-content p strong {
+    color: var(--ivory, #f5f3ef);
+  }
+  
+  .ministry-admin-confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  
+  .ministry-admin-confirm-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ivory, #f5f3ef);
+    font-size: 0.78rem;
+  }
+  
+  .ministry-admin-confirm-actions
+  .ministry-admin-confirm-delete {
+    border-color: rgba(242, 163, 163, 0.3);
+    background: rgba(180, 65, 65, 0.15);
+    color: var(--ministry-danger);
+  }
+  
+  .ministry-admin-confirm-delete:not(:disabled):hover {
+    background: rgba(180, 65, 65, 0.28);
+  }
+  
+  /* =========================================
+     ANIMATIONS
+  ========================================= */
+  
+  .ministry-admin-spinner {
+    animation: ministry-admin-spin 0.9s linear infinite;
+  }
+  
+  @keyframes ministry-admin-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  /* =========================================
+     TABLET
+  ========================================= */
+  
+  @media (max-width: 1000px) {
+    .ministry-admin-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  
+    .ministry-admin-toolbar {
+      grid-template-columns: 1fr;
+    }
+  
+    .ministry-admin-intro {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+  
+  /* =========================================
+     MOBILE
+  ========================================= */
+  
+  @media (max-width: 600px) {
+    .ministry-admin {
+      padding: 20px 16px 50px;
+    }
+  
+    .ministry-admin-header {
+      margin-bottom: 32px;
+    }
+  
+    .ministry-admin-intro {
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+  
+    .ministry-admin-intro h1 {
+      font-size: 2.4rem;
+    }
+  
+    .ministry-admin-intro p {
+      font-size: 0.85rem;
+    }
+  
+    .ministry-admin-stats {
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+  
+    .ministry-admin-stat {
+      min-height: 120px;
+      padding: 16px;
+      border-radius: 16px;
+    }
+  
+    .ministry-admin-stat-top {
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+  
+    .ministry-admin-stat-top svg {
+      width: 18px;
+      height: 18px;
+    }
+  
+    .ministry-admin-stat-top span {
+      font-size: 0.7rem;
+    }
+  
+    .ministry-admin-stat strong {
+      font-size: 2rem;
+    }
+  
+    .ministry-admin-toolbar {
+      padding: 14px;
+      gap: 12px;
+      border-radius: 16px;
+    }
+  
+    .ministry-admin-selects {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  
+    .ministry-admin-search input,
+    .ministry-admin-selects select,
+    .ministry-admin-notes-editor textarea {
+      font-size: 16px;
+    }
+  
+    .ministry-admin-status-filters {
+      gap: 6px;
+    }
+  
+    .ministry-admin-status-filters button {
+      padding: 9px 12px;
+      font-size: 0.7rem;
+    }
+  
+    .ministry-admin-card {
+      padding: 18px;
+      border-radius: 16px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+  
+    .ministry-admin-card-header {
+      gap: 10px;
+    }
+  
+    .ministry-admin-person {
+      gap: 10px;
+    }
+  
+    .ministry-admin-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+    }
+  
+    .ministry-admin-person h3 {
+      font-size: 1rem;
+    }
+  
+    .ministry-admin-status {
+      padding: 6px 9px;
+      font-size: 0.65rem;
+    }
+  
+    .ministry-admin-contact {
+      flex-direction: column;
+      gap: 12px;
+    }
+  
+    .ministry-admin-message {
+      padding: 14px;
+    }
+  
+    .ministry-admin-card-actions {
+      align-items: flex-end;
+    }
+  
+    .ministry-admin-status-actions {
+      flex: 1;
+    }
+  
+    .ministry-admin-mark-button {
+      padding: 10px 12px;
+      font-size: 0.72rem;
+    }
+  
+    .ministry-admin-pagination {
+      gap: 10px;
+    }
+  
+    .ministry-admin-pagination button {
+      padding: 10px 12px;
+    }
+  
+    .ministry-admin-confirm-content {
+      padding: 22px;
+    }
+  
+    .ministry-admin-confirm-actions {
+      flex-direction: column-reverse;
+    }
+  
+    .ministry-admin-confirm-actions button {
+      width: 100%;
+    }
+  }
+  
+  @media (max-width: 360px) {
+    .ministry-admin {
+      padding-right: 12px;
+      padding-left: 12px;
+    }
+  
+    .ministry-admin-stat {
+      padding: 12px;
+    }
+  
+    .ministry-admin-card-header {
+      flex-wrap: wrap;
+    }
+  
+    .ministry-admin-card {
+      padding: 14px;
+    }
+  
+    .ministry-admin-mark-button {
+      width: 100%;
+    }
+  }
+  
+  /* =========================================
+     REDUCED MOTION
+  ========================================= */
+  
+  @media (prefers-reduced-motion: reduce) {
+    .ministry-admin *,
+    .ministry-admin *::before,
+    .ministry-admin *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  
