@@ -74,8 +74,8 @@ function AnimatedRoutes() {
     )
 
     document.title = page
-      ? `${page.title} | P.D.T.`
-      : 'P.D.T. | Welcome Home'
+      ? `${page.title} | Greater P.D.T.`
+      : 'Greater P.D.T. | Welcome Home'
   }, [location.pathname])
 
   return (
@@ -196,7 +196,7 @@ function AdminRoutes() {
 
     document.title = `${
       adminTitles[location.pathname] || 'Administration'
-    } | P.D.T.`
+    } | Greater P.D.T.`
   }, [location.pathname])
 
   return (

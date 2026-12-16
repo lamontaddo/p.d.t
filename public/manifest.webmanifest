@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Greater P.D.T.",
+  "short_name": "Greater P.D.T.",
+  "description": "Greater Praise and Deliverance Tabernacle. A place to belong, a place to grow.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0c101b",
+  "theme_color": "#0c101b",
+  "lang": "en-US",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
