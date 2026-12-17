@@ -85,7 +85,7 @@ export default function ChurchAssistant() {
         <input
           type="text"
           aria-label="Ask the P.D.T. guide"
-          placeholder="How can we guide you today?"
+          placeholder="Search scriptures or explore"
           value={input}
           onChange={(event) => setInput(event.target.value)}
           autoComplete="off"
@@ -144,7 +144,14 @@ export default function ChurchAssistant() {
             >
               <Icon size={21} strokeWidth={1.5} />
 
-              <span>{item.prompt}</span>
+              <span>{({
+      '/visit': 'Plan a Visit',
+      '/leaders': 'Our Leaders',
+      '/what-we-believe': 'Our Beliefs',
+      '/watch': 'Watch',
+      '/prayer': 'Prayer',
+      '/ministries': 'Ministries',
+    })[item.path] || item.title}</span>
 
               <ArrowUpRight
                 size={15}
