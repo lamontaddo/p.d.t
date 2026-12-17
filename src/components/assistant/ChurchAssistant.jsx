@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'motion/react'
-import { ArrowUp, ArrowUpRight, Sparkles } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, Sparkles, Search } from 'lucide-react'
 
 import AssistantOrb from './AssistantOrb'
 import {
@@ -63,7 +63,7 @@ export default function ChurchAssistant() {
 
       <div className="eyebrow">
         <span className="status-dot" />
-        YOUR DIGITAL CHURCH GUIDE
+        WELCOME TO GREATER P.D.T.
       </div>
 
       <h1>
@@ -73,16 +73,14 @@ export default function ChurchAssistant() {
       </h1>
 
       <p className="assistant-intro">
-        Welcome to P.D.T. Whether you're exploring faith,
-        looking for community, or simply curious,
-        we're glad you're here.
+        Discover faith. Find community. Grow in purpose.
       </p>
 
       <form
         className="assistant-input glass-panel"
         onSubmit={handleSubmit}
       >
-        <Sparkles size={22} className="input-icon" />
+        <Search size={22} className="input-icon" />
 
         <input
           type="text"
@@ -123,7 +121,7 @@ export default function ChurchAssistant() {
         </AnimatePresence>
       </div>
 
-      <p className="prompt-label">NOT SURE WHERE TO START?</p>
+      <p className="prompt-label">EXPLORE GREATER P.D.T.</p>
 
       <div className="prompt-grid">
         {churchNavigation.slice(0, 6).map((item, index) => {

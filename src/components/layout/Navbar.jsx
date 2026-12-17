@@ -35,7 +35,7 @@ export default function Navbar() {
         {/* Brand */}
 
         <Link to="/" className="brand">
-          <span className="brand-mark">P.D.T.</span>
+          <span className="brand-mark">Greater P.D.T.</span>
           <span className="brand-subtitle">
             WELCOME HOME
           </span>
