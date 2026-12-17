@@ -1,0 +1,5 @@
+Translation: King James Version (KJV)
+Bible text: Public domain in the United States.
+Dataset source: https://github.com/thiagobodruk/bible
+Source file: json/en_kjv.json
+Repository structure and tooling: MIT License.
