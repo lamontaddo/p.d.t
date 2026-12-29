@@ -8,6 +8,7 @@ import {
   Users,
   Mail,
   CalendarDays,
+  Video,
   LogOut,
   ArrowUpRight,
   ArrowRight,
@@ -18,6 +19,7 @@ import { useAuth } from '../../context/AuthContext'
 import { getPrayerCounts } from '../../services/prayerService'
 import { getMinistryCounts } from '../../services/ministryService'
 import { getEventCounts } from '../../services/eventService'
+import { getVideoCounts } from '../../services/videoService'
 import { getContactCounts } from '../../services/contactService'
 
 import '../../styles/admin.css'
@@ -75,6 +77,23 @@ const modules = [
       { key: 'draft', label: 'Drafts' },
       { key: 'published', label: 'Published' },
       { key: 'upcoming', label: 'Upcoming' },
+      { key: 'featured', label: 'Featured' },
+    ],
+  },
+  {
+    id: 'videos',
+    title: 'Manage Videos',
+    description:
+      'Upload worship clips, messages, and featured videos for the Watch page.',
+    icon: Video,
+    path: '/admin/videos',
+    loadCounts: getVideoCounts,
+    notificationKey: 'draft',
+    notificationLabel: 'Drafts',
+    statistics: [
+      { key: 'total', label: 'Total' },
+      { key: 'published', label: 'Published' },
+      { key: 'draft', label: 'Drafts' },
       { key: 'featured', label: 'Featured' },
     ],
   },

@@ -34,6 +34,7 @@ import AdminDashboard from './pages/admin/AdminDashboard'
 import PrayerRequests from './pages/admin/PrayerRequests'
 import MinistryConnections from './pages/admin/MinistryConnections'
 import ManageEvents from './pages/admin/ManageEvents'
+import ManageVideos from './pages/admin/ManageVideos'
 import ContactMessages from './pages/admin/ContactMessages'
 
 import ProtectedRoute from './components/admin/ProtectedRoute'
@@ -191,6 +192,7 @@ function AdminRoutes() {
       '/admin/prayer-requests': 'Prayer Requests',
       '/admin/ministry-connections': 'Ministry Connections',
       '/admin/events': 'Manage Events',
+      '/admin/videos': 'Manage Videos',
       '/admin/contact-messages': 'Contact Messages',
     }
 
@@ -250,6 +252,17 @@ function AdminRoutes() {
           element={
             <ProtectedRoute>
               <ContactMessages />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* VIDEO MANAGEMENT */}
+
+        <Route
+          path="/videos"
+          element={
+            <ProtectedRoute>
+              <ManageVideos />
             </ProtectedRoute>
           }
         />

@@ -1,6 +1,6 @@
 
-import { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { motion } from 'motion/react'
 
 import {
@@ -22,9 +22,23 @@ import {
   Check,
 } from 'lucide-react'
 
+import {
+  getPublishedVideos,
+  getFeaturedVideo,
+  getPublicVideo,
+  getVideoPlaybackUrl,
+  getVideoThumbnailUrl,
+  getVideoCategoryLabel,
+  videoCategories,
+} from '../services/videoService'
+
 import '../styles/watch.css'
 
-const featuredVideo = {
+const defaultVideo = {
+  id: null,
+  featured: true,
+  category: 'worship',
+  duration_seconds: 75,
   title: 'Experience P.D.T.',
   description:
     'Experience the spirit of worship and discover a place where faith, community and purpose come together.',
@@ -68,9 +82,97 @@ function formatTime(seconds) {
   return `${minutes}:${String(remaining).padStart(2, '0')}`
 }
 
+function WatchVideoCard({ video, selected, onSelect }) {
+  const [thumbnail, setThumbnail] = useState(null)
+
+  useEffect(() => {
+    let active = true
+
+    setThumbnail(null)
+
+    if (video.thumbnail_path) {
+      getVideoThumbnailUrl(video.thumbnail_path)
+        .then((url) => {
+          if (active) setThumbnail(url)
+        })
+        .catch(() => {})
+    }
+
+    return () => {
+      active = false
+    }
+  }, [video.thumbnail_path])
+
+  return (
+    <button
+      type="button"
+      className={`watch-library-card ${selected ? 'selected' : ''}`}
+      onClick={() => onSelect(video)}
+      aria-pressed={selected}
+    >
+      <div className="watch-library-media">
+        {thumbnail ? (
+          <img
+            src={thumbnail}
+            alt=""
+            loading="lazy"
+            onError={() => setThumbnail(null)}
+          />
+        ) : (
+          <Film size={34} />
+        )}
+
+        <span className="watch-library-play">
+          <Play size={20} fill="currentColor" />
+        </span>
+
+        {video.duration_seconds && (
+          <span className="watch-library-duration">
+            {formatTime(video.duration_seconds)}
+          </span>
+        )}
+      </div>
+
+      <div className="watch-library-content">
+        <span className="watch-eyebrow">
+          {getVideoCategoryLabel(video.category)}
+        </span>
+
+        <h3>{video.title}</h3>
+
+        {video.description && (
+          <p>{video.description}</p>
+        )}
+
+        <span className="watch-library-action">
+          {selected ? 'Selected video' : 'Watch video'}
+          <ArrowUpRight size={14} />
+        </span>
+      </div>
+    </button>
+  )
+}
+
 export default function Watch() {
   const videoRef = useRef(null)
   const playerRef = useRef(null)
+  const featureRef = useRef(null)
+  const [searchParams, setSearchParams] = useSearchParams()
+
+  const requestedVideoId = searchParams.get('video')
+
+  const [featuredVideo, setFeaturedVideo] =
+    useState(defaultVideo)
+
+  const [videos, setVideos] = useState([])
+  const [category, setCategory] = useState('all')
+  const [libraryLoading, setLibraryLoading] = useState(true)
+  const [libraryError, setLibraryError] = useState('')
+  const [videoLoading, setVideoLoading] = useState(true)
+  const [selectionError, setSelectionError] = useState('')
+  const [reloadKey, setReloadKey] = useState(0)
+
+  const [signedAt, setSignedAt] = useState(0)
 
   const [playing, setPlaying] = useState(false)
   const [started, setStarted] = useState(false)
@@ -82,7 +184,173 @@ export default function Watch() {
   const [shared, setShared] = useState(false)
   const [error, setError] = useState('')
 
+  // Load published library videos.
+  useEffect(() => {
+    let active = true
+
+    setLibraryLoading(true)
+    setLibraryError('')
+
+    getPublishedVideos({ limit: 100 })
+      .then((result) => {
+        if (active) setVideos(result)
+      })
+      .catch(() => {
+        if (active) {
+          setLibraryError('Unable to load the video library.')
+        }
+      })
+      .finally(() => {
+        if (active) setLibraryLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [reloadKey])
+
+  // Resolve the selected or featured video.
+  useEffect(() => {
+    let active = true
+
+    videoRef.current?.pause()
+
+    setVideoLoading(true)
+    setSelectionError('')
+    setPlaying(false)
+    setStarted(false)
+    setEnded(false)
+    setCurrentTime(0)
+    setDuration(0)
+    setShared(false)
+    setError('')
+
+    async function loadVideo() {
+      try {
+        let selected = null
+
+        if (requestedVideoId) {
+          const validId =
+            /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+              .test(requestedVideoId)
+
+          if (validId) {
+            selected = await getPublicVideo(requestedVideoId)
+          }
+
+          if (!selected && active) {
+            setSelectionError(
+              'This video is unavailable. Showing the featured experience instead.'
+            )
+          }
+        }
+
+        if (!selected) {
+          selected = await getFeaturedVideo()
+        }
+
+        if (!active) return
+
+        if (!selected) {
+          setFeaturedVideo(defaultVideo)
+          setSignedAt(0)
+          return
+        }
+
+        const [src, poster] = await Promise.all([
+          getVideoPlaybackUrl(selected.video_path),
+          selected.thumbnail_path
+            ? getVideoThumbnailUrl(selected.thumbnail_path)
+                .catch(() => null)
+            : Promise.resolve(null),
+        ])
+
+        if (!active) return
+
+        setFeaturedVideo({
+          ...selected,
+          src,
+          poster: poster || undefined,
+        })
+
+        setSignedAt(Date.now())
+      } catch {
+        if (!active) return
+
+        setFeaturedVideo(defaultVideo)
+        setSignedAt(0)
+
+        setSelectionError(
+          'Unable to load the requested video. Showing Experience P.D.T.'
+        )
+      } finally {
+        if (active) setVideoLoading(false)
+      }
+    }
+
+    loadVideo()
+
+    return () => {
+      active = false
+    }
+  }, [requestedVideoId, reloadKey])
+
+  // Preserve volume when the video source changes.
+  useEffect(() => {
+    const media = videoRef.current
+
+    if (media) {
+      media.volume = volume
+      media.muted = muted
+    }
+  }, [featuredVideo.src, volume, muted])
+
+  function selectVideo(video) {
+    videoRef.current?.pause()
+
+    const next = new URLSearchParams(searchParams)
+    next.set('video', video.id)
+
+    if (requestedVideoId === video.id) {
+      setReloadKey((value) => value + 1)
+    } else {
+      setSearchParams(next, { preventScrollReset: true })
+    }
+
+    featureRef.current?.scrollIntoView({
+      behavior: window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches ? 'auto' : 'smooth',
+      block: 'start',
+    })
+  }
+
+  function returnToFeatured() {
+    const next = new URLSearchParams(searchParams)
+    next.delete('video')
+
+    setSearchParams(next, { preventScrollReset: true })
+  }
+
+  const filteredVideos = videos.filter(
+    (video) => category === 'all' ||
+      video.category === category
+  )
+
   async function togglePlayback() {
+    if (videoLoading) return
+
+    // Refresh an aging signed URL before starting playback.
+    if (
+      featuredVideo.id &&
+      signedAt &&
+      Date.now() - signedAt > 50 * 60 * 1000 &&
+      videoRef.current?.paused
+    ) {
+      setReloadKey((value) => value + 1)
+      return
+    }
+
     const video = videoRef.current
 
     if (!video) return
@@ -156,13 +424,21 @@ export default function Watch() {
   }
 
   async function shareVideo() {
-    const url = window.location.href
+    const shareUrl = new URL(window.location.href)
+
+    if (featuredVideo.id) {
+      shareUrl.searchParams.set('video', featuredVideo.id)
+    } else {
+      shareUrl.searchParams.delete('video')
+    }
+
+    const url = shareUrl.toString()
 
     try {
       if (navigator.share) {
         await navigator.share({
-          title: 'Experience P.D.T.',
-          text: 'Experience worship at P.D.T.',
+          title: featuredVideo.title,
+          text: 'Watch this video from Greater P.D.T.',
           url,
         })
       } else {
@@ -217,6 +493,8 @@ export default function Watch() {
 
       <motion.section
         className="watch-feature"
+        ref={featureRef}
+        aria-busy={videoLoading}
         initial={{ opacity: 0, y: 25 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.15 }}
@@ -224,7 +502,9 @@ export default function Watch() {
         <div
           className="watch-ambient"
           style={{
-            backgroundImage: `url(${featuredVideo.poster})`,
+            backgroundImage: featuredVideo.poster
+              ? `url(${featuredVideo.poster})`
+              : 'none',
           }}
         />
 
@@ -235,10 +515,11 @@ export default function Watch() {
           <div className="watch-video-stage">
 
             <video
+              key={featuredVideo.src}
               ref={videoRef}
               src={featuredVideo.src}
               poster={featuredVideo.poster}
-              preload="metadata"
+              preload={featuredVideo.id ? 'none' : 'metadata'}
               playsInline
               onClick={togglePlayback}
               onPlay={() => {
@@ -265,11 +546,18 @@ export default function Watch() {
                 setVolume(event.currentTarget.volume)
               }}
               onError={() => {
-                setError('The video could not be loaded.')
+                setPlaying(false)
+                setError('The video could not be loaded. Please reload the video.')
               }}
             />
 
-            {!playing && (
+            {videoLoading && (
+              <div className="watch-player-loading" role="status">
+                Loading video...
+              </div>
+            )}
+
+            {!playing && !videoLoading && (
               <div
                 className={`watch-play-overlay ${
                   started ? 'has-started' : ''
@@ -277,7 +565,9 @@ export default function Watch() {
               >
                 {!started && (
                   <span className="watch-feature-label">
-                    FEATURED EXPERIENCE
+                    {featuredVideo.featured
+                      ? 'FEATURED EXPERIENCE'
+                      : 'P.D.T. MEDIA'}
                   </span>
                 )}
 
@@ -377,7 +667,7 @@ export default function Watch() {
               <div className="watch-control-group">
 
                 <span className="watch-quality">
-                  HD
+                  {featuredVideo.id ? 'VIDEO' : 'HD'}
                 </span>
 
                 <button
@@ -395,6 +685,16 @@ export default function Watch() {
           {error && (
             <p className="watch-error" role="alert">
               {error}
+
+              {featuredVideo.id && (
+                <button
+                  type="button"
+                  className="watch-retry-button"
+                  onClick={() => setReloadKey((value) => value + 1)}
+                >
+                  Reload video
+                </button>
+              )}
             </p>
           )}
         </div>
@@ -405,17 +705,27 @@ export default function Watch() {
 
           <div className="watch-feature-description">
             <span className="watch-eyebrow">
-              FEATURED VIDEO
+              {featuredVideo.featured
+                ? 'FEATURED VIDEO'
+                : 'NOW WATCHING'}
             </span>
 
             <h2>{featuredVideo.title}</h2>
 
             <div className="watch-video-meta">
-              <span>HD 720p</span>
+              <span>
+                {featuredVideo.id
+                  ? getVideoCategoryLabel(featuredVideo.category)
+                  : 'HD 720p'}
+              </span>
+
               <span className="watch-meta-dot" />
-              <span>Worship Experience</span>
-              <span className="watch-meta-dot" />
-              <span>{formatTime(duration || 75)}</span>
+
+              <span>
+                {formatTime(
+                  duration || featuredVideo.duration_seconds || 0
+                )}
+              </span>
             </div>
 
             <p>{featuredVideo.description}</p>
@@ -424,6 +734,7 @@ export default function Watch() {
           <button
             type="button"
             className="watch-share"
+            disabled={videoLoading}
             onClick={shareVideo}
           >
             {shared
@@ -435,6 +746,117 @@ export default function Watch() {
 
         </div>
       </motion.section>
+
+      {selectionError && (
+        <p className="watch-library-status" role="status">
+          {selectionError}
+        </p>
+      )}
+
+      {/* PUBLISHED VIDEO LIBRARY */}
+
+      <section className="watch-library">
+        <div className="watch-library-heading">
+          <div className="watch-section-heading">
+            <span className="watch-eyebrow">
+              FAITH ON DEMAND
+            </span>
+
+            <h2>Explore our media.</h2>
+
+            <p>
+              Moments of worship, encouragement and the Word.
+            </p>
+          </div>
+
+          {requestedVideoId && (
+            <button
+              type="button"
+              className="watch-share"
+              onClick={returnToFeatured}
+            >
+              <Film size={17} />
+              Featured video
+            </button>
+          )}
+        </div>
+
+        <div
+          className="watch-library-filters"
+          aria-label="Filter videos by category"
+        >
+          {[
+            { value: 'all', label: 'All' },
+            ...videoCategories,
+          ].map((item) => (
+            <button
+              key={item.value}
+              type="button"
+              className={`watch-filter ${
+                category === item.value ? 'active' : ''
+              }`}
+              aria-pressed={category === item.value}
+              onClick={() => setCategory(item.value)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+
+        {libraryLoading ? (
+          <div className="watch-library-empty" role="status">
+            Loading videos...
+          </div>
+        ) : libraryError ? (
+          <div className="watch-library-empty" role="alert">
+            <Film size={30} />
+            <p>{libraryError}</p>
+
+            <button
+              type="button"
+              className="watch-share"
+              onClick={() => setReloadKey((value) => value + 1)}
+            >
+              Try again
+            </button>
+          </div>
+        ) : filteredVideos.length ? (
+          <div className="watch-library-grid">
+            {filteredVideos.map((video) => (
+              <WatchVideoCard
+                key={video.id}
+                video={video}
+                selected={featuredVideo.id === video.id}
+                onSelect={selectVideo}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="watch-library-empty">
+            <Film size={32} />
+
+            <h3>
+              {category === 'all'
+                ? 'More moments are coming.'
+                : 'No videos in this category yet.'}
+            </h3>
+
+            <p>
+              Check back for new videos from P.D.T.
+            </p>
+
+            {category !== 'all' && (
+              <button
+                type="button"
+                className="watch-share"
+                onClick={() => setCategory('all')}
+              >
+                View all videos
+              </button>
+            )}
+          </div>
+        )}
+      </section>
 
       {/* INVITATION TO WORSHIP */}
 
